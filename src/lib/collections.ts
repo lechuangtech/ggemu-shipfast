@@ -263,13 +263,14 @@ export const THEME_COLLECTIONS: Array<CollectionDef> = [
   {
     id: 'three-kingdoms',
     kind: 'theme',
+    isSeries: true,
     title: {
-      'zh-CN': '三国题材',
-      en: 'Three Kingdoms Games',
-      ja: '三国志ゲーム',
+      'zh-CN': '三国系列',
+      en: 'Three Kingdoms Series',
+      ja: '三国志シリーズ',
     },
     intro: {
-      'zh-CN': '吞食天地、三国战纪、三国群英传——从街机动作到策略经营，三国迷的一页书架。',
+      'zh-CN': '三国杀、吞食天地、三国战纪、三国群英传、三国志——从街机动作到策略经营、卡牌对战，三国迷的一页书架。',
       en: 'Tenchi wo Kurau, Knights of Valour, Heroes of the Three Kingdoms — one shelf for Three Kingdoms fans.',
       ja: '天地を喰らう、三国戦記、三国群英伝——三国志ファンのための一棚。',
     },

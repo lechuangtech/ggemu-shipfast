@@ -1042,7 +1042,8 @@ function matchThemeGames(
     mario: (game) => nameOf(game).includes('马里奥') || /mario/i.test(nameOf(game)),
     pokemon: (game) =>
       nameOf(game).includes('宝可梦') || /pok[eé]mon/i.test(nameOf(game)),
-    'three-kingdoms': (game) => textOf(game).includes('三国'),
+    'three-kingdoms': (game) =>
+      textOf(game).includes('三国') || textOf(game).includes('吞食天地'),
     zelda: (game) => nameOf(game).includes('塞尔达') || /zelda/i.test(nameOf(game)),
     sonic: (game) => nameOf(game).includes('索尼克') || /\bsonic\b/i.test(nameOf(game)),
     'street-fighter': (game) =>
