@@ -8,7 +8,7 @@ declare global {
   interface Window {
     EJS_player?: string
     EJS_core?: string
-    EJS_gameUrl?: string
+    EJS_gameUrl?: string | File
     EJS_gameName?: string
     EJS_ready?: () => void
     EJS_onGameStart?: () => void
@@ -68,7 +68,9 @@ const copy: Record<Locale, PlayerCopy> = {
 }
 
 type Props = {
-  romUrl: string
+  // A File keeps its name inside EmulatorJS, which FBNeo needs to
+  // identify arcade romsets (kof97.zip); a blob URL loses the name.
+  romUrl: string | File
   core: string
   gameName: string
   locale: Locale

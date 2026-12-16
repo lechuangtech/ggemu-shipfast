@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 
 import { SiteLayout } from '#/components/site-layout'
 import { LocalGamePlayer } from '#/components/local-game-player'
@@ -8,7 +8,7 @@ import type { Locale } from '#/lib/ggemu'
 import { getLocalizedSeoLinks, getSeoOrigin } from '#/lib/seo'
 
 // Play a ROM file from the visitor's own device. The file is read into a
-// blob URL and handed to our self-hosted EmulatorJS player; nothing is
+// handed to our self-hosted EmulatorJS player as a File; nothing is
 // uploaded anywhere. This replaces the old GGEMU iframe embed so the page
 // works offline of GGEMU and gets PhonePad support for free.
 
@@ -122,14 +122,8 @@ function PlayMyRomPage() {
   const inputRef = useRef<HTMLInputElement>(null)
   const [file, setFile] = useState<File | null>(null)
   const [core, setCore] = useState<string>('')
-  const [playing, setPlaying] = useState<{ url: string; core: string; name: string } | null>(null)
+  const [playing, setPlaying] = useState<{ file: File; core: string; name: string } | null>(null)
   const [dragging, setDragging] = useState(false)
-
-  useEffect(() => {
-    return () => {
-      if (playing) URL.revokeObjectURL(playing.url)
-    }
-  }, [playing])
 
   function pickFile(next: File | undefined) {
     if (!next) return
@@ -140,8 +134,10 @@ function PlayMyRomPage() {
 
   function start() {
     if (!file || !core) return
+    // Pass the File itself, not a blob URL: EmulatorJS keeps the file
+    // name, which FBNeo needs to identify arcade romsets.
     setPlaying({
-      url: URL.createObjectURL(file),
+      file,
       core,
       name: file.name.replace(/\.[^.]+$/, ''),
     })
@@ -159,9 +155,9 @@ function PlayMyRomPage() {
               className="mt-4 min-h-[60dvh] flex-1 rounded-lg border border-base-300"
               core={playing.core}
               gameName={playing.name}
-              key={playing.url}
+              key={`${playing.file.name}-${playing.file.size}-${playing.file.lastModified}`}
               locale={lang}
-              romUrl={playing.url}
+              romUrl={playing.file}
             />
             <div className="mt-3 flex items-center gap-3 text-sm">
               <span className="truncate opacity-70">{file?.name}</span>
