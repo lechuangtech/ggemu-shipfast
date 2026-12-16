@@ -7,6 +7,7 @@ import localRoms from '../../config/local-roms.json'
 import localHtml5 from '../../config/local-html5.json'
 import localKeywords from '../../config/local-keywords.json'
 import localMetadata from '../../config/local-metadata.json'
+import localDescriptions from '../../config/local-descriptions.json'
 import localGames from '../../config/local-games.json'
 import heroOverrides from '../../config/hero-overrides.json'
 import rankingsData from '../../config/rankings-data.json'
@@ -99,6 +100,25 @@ function withLocalMetadata<T extends PublicGame>(game: T): T {
     developer: game.developer || meta.developer,
     released_year: game.released_year || meta.released_year,
   }
+}
+
+// Local zh/ja descriptions (config/local-descriptions.json): upstream
+// descriptions are ~99% English, so zh-CN/ja detail pages swap in our
+// generated intro at read time; en keeps the upstream text. Keyed by
+// slug, so sync/snapshot refresh cannot wipe them. New sync additions
+// fall back to the upstream English until the next generation pass.
+const localDescriptionsById = localDescriptions as Record<
+  string,
+  { zh?: string; ja?: string }
+>
+
+function withLocalDescription<T extends PublicGame>(game: T, locale: Locale): T {
+  if (locale === 'en') return game
+  const entry =
+    localDescriptionsById[game.url_slug ?? ''] ??
+    (game._id ? localDescriptionsById[game._id] : undefined)
+  const text = locale === 'zh-CN' ? entry?.zh : entry?.ja
+  return text ? { ...game, description: text } : game
 }
 
 function getSnapshotCatalog(): Array<PublicGame> {
@@ -877,7 +897,10 @@ export const getGameDetailPageData = createServerFn({ method: 'GET' })
     if (!isApprovedGameId(data.id)) throw new Response('Game not found', { status: 404 })
     const fetched = await fetchGameDetailOrSnapshot(data.id)
     if (!isApprovedGame(fetched)) throw new Response('Game not found', { status: 404 })
-    const game = withLocalHtml5(withLocalRom(withLocalCover(fetched), data.id), data.id)
+    const game = withLocalDescription(
+      withLocalHtml5(withLocalRom(withLocalCover(fetched), data.id), data.id),
+      data.locale,
+    )
     const origin = PRODUCTION_SITE_ORIGIN
 
     return {
