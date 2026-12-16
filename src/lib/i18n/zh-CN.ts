@@ -7,6 +7,7 @@ export const zhCnMessages = {
     rankings: '排行榜',
     wishlist: '愿望单',
     series: '游戏系列',
+    genres: '游戏类型',
     twoPlayer: '双人游戏',
     deals: '游戏折扣',
     live: '游戏直播',

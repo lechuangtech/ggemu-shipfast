@@ -9,9 +9,11 @@ export type LocalizedText = Record<Locale, string>
 
 export type CollectionDef = {
   id: string
-  kind: 'platform' | 'theme'
+  kind: 'platform' | 'theme' | 'genre'
   // For kind 'platform': the exact catalog platform name to filter by.
   platformName?: string
+  // For kind 'genre': the exact catalog category name to filter by.
+  categoryName?: string
   // Theme collections that are game series also appear on the
   // /$locale/series index page.
   isSeries?: boolean
@@ -508,6 +510,63 @@ export const THEME_COLLECTIONS: Array<CollectionDef> = [
   },
 ]
 
+// Genre collections filter the catalog by its categories field (upstream
+// metadata, present on every game). Detail pages reuse
+// /$locale/platform/$collectionId; the index lives at /$locale/genres.
+function genreCollection(
+  id: string,
+  categoryName: string,
+  title: LocalizedText,
+  intro: LocalizedText,
+): CollectionDef {
+  return { id, kind: 'genre', categoryName, title, intro }
+}
+
+export const GENRE_COLLECTIONS: Array<CollectionDef> = [
+  genreCollection('genre-platformer', 'Platformer',
+    { 'zh-CN': '平台跳跃游戏', en: 'Platformer Games', ja: 'プラットフォームゲーム' },
+    { 'zh-CN': '跑、跳、踩怪、吃金币——马里奥和索尼克们的主场，横版闯关的全部快乐都在这一页。', en: 'Run, jump, stomp, collect — home turf of Mario and Sonic, every side-scrolling classic on one page.', ja: '走って、跳んで、踏んで、集める——マリオとソニックの主戦場。' }),
+  genreCollection('genre-adventure', 'Adventure',
+    { 'zh-CN': '冒险游戏', en: 'Adventure Games', ja: 'アドベンチャーゲーム' },
+    { 'zh-CN': '探索、解谜、打 Boss：塞尔达式的冒险从这里开始，一张地图走到底。', en: 'Explore, solve, fight the boss: Zelda-style adventures that carry you across a whole map.', ja: '探索、謎解き、ボス戦——ゼルダ式の冒険はここから。' }),
+  genreCollection('genre-roleplaying', 'Roleplaying',
+    { 'zh-CN': '角色扮演 RPG', en: 'Role-Playing Games', ja: 'ロールプレイングゲーム' },
+    { 'zh-CN': '练级、打怪、推剧情：最终幻想、勇者斗恶龙、宝可梦——几十个小时的旅程，打开就能继续。', en: 'Level up, grind, follow the story: Final Fantasy, Dragon Quest, Pokémon — journeys of dozens of hours, ready to resume.', ja: 'レベル上げと物語：ファイナルファンタジー、ドラクエ、ポケモン——何十時間もの旅。' }),
+  genreCollection('genre-puzzle', 'Puzzle',
+    { 'zh-CN': '益智解谜游戏', en: 'Puzzle Games', ja: 'パズルゲーム' },
+    { 'zh-CN': '俄罗斯方块、推箱子、连连看——规则一句话，玩起来停不下来。', en: 'Tetris, Sokoban, match games — one-sentence rules you cannot put down.', ja: 'テトリス、倉庫番——ルールは一言、やめられない面白さ。' }),
+  genreCollection('genre-shooter', 'Shooter',
+    { 'zh-CN': '射击游戏', en: 'Shooter Games', ja: 'シューティングゲーム' },
+    { 'zh-CN': '飞机、坦克、弹幕：魂斗罗和雷电们的火力全开，躲子弹也是一种艺术。', en: 'Jets, tanks and bullet curtains: Contra and Raiden with the firepower turned all the way up.', ja: '戦闘機、戦車、弾幕——魂斗羅と雷電の火力全開。' }),
+  genreCollection('genre-action', 'Action',
+    { 'zh-CN': '动作游戏', en: 'Action Games', ja: 'アクションゲーム' },
+    { 'zh-CN': '拳拳到肉、刀刀见血：动作游戏的爽快感，从街机厅一路打到掌机。', en: 'Pure punch-and-slash satisfaction, from the arcade cabinet to the handheld.', ja: '拳と剣の爽快感——ゲーセンから携帯機まで。' }),
+  genreCollection('genre-sports', 'Sports',
+    { 'zh-CN': '体育游戏', en: 'Sports Games', ja: 'スポーツゲーム' },
+    { 'zh-CN': '足球、篮球、赛车之外的全部球场：实况、热血系列，喊上朋友再来一局。', en: 'Every pitch and court: football, basketball and the Nekketsu sports classics — grab a friend for one more match.', ja: 'サッカー、バスケ、熱血シリーズ——友達ともう一試合。' }),
+  genreCollection('genre-beat-em-up', 'Beat \u2019em up',
+    { 'zh-CN': '清版过关游戏', en: "Beat 'em Up Games", ja: 'ベルトスクロールアクション' },
+    { 'zh-CN': '恐龙快打、三国战纪、双截龙——一路打过去，Boss 在街尾等你。', en: 'Cadillacs and Dinosaurs, Knights of Valour, Double Dragon — fight your way down the street, the boss is waiting.', ja: '恐竜戦隊、三国戦紀、ダブルドラゴン——ボスは通りの先で待っている。' }),
+  genreCollection('genre-fighting', 'Fighting',
+    { 'zh-CN': '格斗游戏', en: 'Fighting Games', ja: '格闘ゲーム' },
+    { 'zh-CN': '拳皇、街霸、铁拳：搓招、连段、破防，街机厅里最热闹的那台机器。', en: 'The King of Fighters, Street Fighter, Tekken — combos and counters on the loudest cabinet in the arcade.', ja: 'KOF、ストリートファイター、鉄拳——ゲーセンで一番熱い筐体。' }),
+  genreCollection('genre-racing', 'Racing',
+    { 'zh-CN': '竞速赛车游戏', en: 'Racing Games', ja: 'レースゲーム' },
+    { 'zh-CN': '马里奥赛车、极品飞车、头文字D——油门踩到底，弯道见真章。', en: 'Mario Kart, Need for Speed, Initial D — floor it and settle it in the corners.', ja: 'マリオカート、ニード・フォー・スピード、頭文字D——コーナーで勝負。' }),
+  genreCollection('genre-strategy', 'Strategy',
+    { 'zh-CN': '策略游戏', en: 'Strategy Games', ja: 'ストラテジーゲーム' },
+    { 'zh-CN': '三国志、火焰纹章、红色警戒——运筹帷幄，一步一算。', en: 'Romance of the Three Kingdoms, Fire Emblem, Red Alert — win by thinking three moves ahead.', ja: '三國志、ファイアーエムブレム、レッドアラート——三手先を読む。' }),
+  genreCollection('genre-simulation', 'Simulation',
+    { 'zh-CN': '模拟经营游戏', en: 'Simulation Games', ja: 'シミュレーションゲーム' },
+    { 'zh-CN': '种田、建城、开店：星露谷和模拟城市们的慢生活，时间在这里不值钱。', en: 'Farm, build, run the shop: the slow life of Stardew Valley and SimCity, where time is cheap.', ja: '農業、街づくり、経営——時間の流れがゆっくりな世界。' }),
+  genreCollection('genre-casual', 'Casual',
+    { 'zh-CN': '休闲小游戏', en: 'Casual Games', ja: 'カジュアルゲーム' },
+    { 'zh-CN': '愤怒的小鸟、切水果、植物大战僵尸——三分钟一局，摸鱼神器。', en: 'Angry Birds, Fruit Ninja, Plants vs. Zombies — three minutes a round, perfect break material.', ja: 'アングリーバード、フルーツニンジャ——3分で一局。' }),
+  genreCollection('genre-card', 'Card',
+    { 'zh-CN': '卡牌游戏', en: 'Card Games', ja: 'カードゲーム' },
+    { 'zh-CN': '游戏王、炉石式对战和各种纸牌——抽牌的瞬间，心跳加速。', en: 'Yu-Gi-Oh! duels and classic card games — nothing beats the draw.', ja: '遊戯王デュエルと定番カードゲーム——ドローの瞬間が一番熱い。' }),
+]
+
 export const SERIES_COLLECTIONS = THEME_COLLECTIONS.filter(
   (collection) => collection.isSeries,
 )
@@ -531,6 +590,7 @@ export function getCollectionDef(id: string): CollectionDef | null {
   return (
     PLATFORM_COLLECTIONS.find((collection) => collection.id === id) ??
     THEME_COLLECTIONS.find((collection) => collection.id === id) ??
+    GENRE_COLLECTIONS.find((collection) => collection.id === id) ??
     null
   )
 }

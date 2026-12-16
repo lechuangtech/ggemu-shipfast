@@ -41,6 +41,8 @@ const copy: Record<
     stripRankings: string
     stripWishlist: string
     stripSeries: string
+    stripGenres: string
+    stripPlayMyRom: string
     stripTwoPlayer: string
   }
 > = {
@@ -67,6 +69,8 @@ const copy: Record<
     stripRankings: '排行榜',
     stripWishlist: '愿望单',
     stripSeries: '游戏系列',
+    stripGenres: '游戏类型',
+    stripPlayMyRom: '玩我的ROM',
     stripTwoPlayer: '双人游戏',
   },
   en: {
@@ -92,6 +96,8 @@ const copy: Record<
     stripRankings: 'Rankings',
     stripWishlist: 'Wishlist',
     stripSeries: 'Series',
+    stripGenres: 'Genres',
+    stripPlayMyRom: 'Play My ROM',
     stripTwoPlayer: '2 Players',
   },
   ja: {
@@ -117,6 +123,8 @@ const copy: Record<
     stripRankings: 'ランキング',
     stripWishlist: 'ほしいもの',
     stripSeries: 'シリーズ',
+    stripGenres: 'ジャンル',
+    stripPlayMyRom: '自分のROM',
     stripTwoPlayer: '2人プレイ',
   },
 }
@@ -515,7 +523,7 @@ export function MobileStripNav({ lang }: { lang: Locale }) {
   const t = copy[lang]
   const rows: Array<{
     className: string
-    items: Array<{ collectionId?: string; label: string; to: 'collection' | 'rankings' | 'series' | 'two-player' | 'wishlist' }>
+    items: Array<{ collectionId?: string; label: string; to: 'collection' | 'rankings' | 'series' | 'genres' | 'two-player' | 'play-my-rom' | 'wishlist' }>
   }> = [
     {
       className: 'bg-blue-600 text-white',
@@ -542,7 +550,14 @@ export function MobileStripNav({ lang }: { lang: Locale }) {
       className: 'bg-emerald-600 text-white',
       items: [
         { label: t.stripSeries, to: 'series' },
+        { label: t.stripGenres, to: 'genres' },
+      ],
+    },
+    {
+      className: 'bg-rose-600 text-white',
+      items: [
         { label: t.stripTwoPlayer, to: 'two-player' },
+        { label: t.stripPlayMyRom, to: 'play-my-rom' },
       ],
     },
   ]
@@ -565,9 +580,9 @@ export function MobileStripNav({ lang }: { lang: Locale }) {
                 </Link>
               )
             }
-            if (item.to === 'series' || item.to === 'two-player') {
+            if (item.to === 'series' || item.to === 'genres' || item.to === 'two-player' || item.to === 'play-my-rom') {
               return (
-                <Link className={className} key={item.label} params={{ locale: lang }} to={item.to === 'series' ? '/$locale/series' : '/$locale/two-player'}>
+                <Link className={className} key={item.label} params={{ locale: lang }} to={item.to === 'series' ? '/$locale/series' : item.to === 'genres' ? '/$locale/genres' : item.to === 'two-player' ? '/$locale/two-player' : '/$locale/play-my-rom'}>
                   {item.label}
                 </Link>
               )

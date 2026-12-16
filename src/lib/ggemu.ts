@@ -6,10 +6,11 @@ import fcCartridges from '../../config/fc-cartridges.json'
 import localRoms from '../../config/local-roms.json'
 import localHtml5 from '../../config/local-html5.json'
 import localKeywords from '../../config/local-keywords.json'
+import localMetadata from '../../config/local-metadata.json'
 import localGames from '../../config/local-games.json'
 import heroOverrides from '../../config/hero-overrides.json'
 import rankingsData from '../../config/rankings-data.json'
-import { SERIES_COLLECTIONS, getCollectionDef } from './collections'
+import { GENRE_COLLECTIONS, SERIES_COLLECTIONS, getCollectionDef } from './collections'
 
 const API_BASE_URL = 'https://ggemu.com'
 
@@ -79,10 +80,31 @@ function withLocalKeywords<T extends PublicGame>(game: T): T {
   return { ...game, keywords: [game.keywords, alias].filter(Boolean).join(', ') }
 }
 
+// Local metadata overrides (config/local-metadata.json): fills developer /
+// release year gaps the upstream catalog leaves blank for well-known
+// titles. Applied at read time so sync/snapshot refresh cannot wipe them;
+// only fills blanks, never overwrites upstream values.
+const localMetadataById = localMetadata as Record<
+  string,
+  { developer?: string; released_year?: number }
+>
+
+function withLocalMetadata<T extends PublicGame>(game: T): T {
+  const meta =
+    localMetadataById[game.url_slug ?? ''] ??
+    (game._id ? localMetadataById[game._id] : undefined)
+  if (!meta) return game
+  return {
+    ...game,
+    developer: game.developer || meta.developer,
+    released_year: game.released_year || meta.released_year,
+  }
+}
+
 function getSnapshotCatalog(): Array<PublicGame> {
   const localOnly = localGamesList.filter((game) => isApprovedGame(game))
   return dedupeGames(
-    [...snapshotGames, ...localOnly].map((game) => withLocalKeywords(withLocalCover(stripSnapshotFields(game)))),
+    [...snapshotGames, ...localOnly].map((game) => withLocalMetadata(withLocalKeywords(withLocalCover(stripSnapshotFields(game))))),
   )
 }
 
@@ -90,7 +112,7 @@ function getSnapshotGame(id: string): PublicGame | null {
   const local = localGameById.get(id)
   if (local) return withLocalCover(stripSnapshotFields(local))
   const snapshot = snapshotByApprovedId.get(id)
-  return snapshot ? withLocalCover(stripSnapshotFields(snapshot)) : null
+  return snapshot ? withLocalMetadata(withLocalCover(stripSnapshotFields(snapshot))) : null
 }
 
 // Phase 2 local ROMs (config/local-roms.json, produced by the migration
@@ -495,10 +517,10 @@ async function buildApprovedCatalog() {
     page += 1
   }
 
-  const upstreamGames = dedupeGames(games).map((game) => withLocalKeywords(withLocalCover(game)))
+  const upstreamGames = dedupeGames(games).map((game) => withLocalMetadata(withLocalKeywords(withLocalCover(game))))
   const localOnly = localGamesList
     .filter((game) => isApprovedGame(game))
-    .map((game) => withLocalKeywords(withLocalCover(stripSnapshotFields(game))))
+    .map((game) => withLocalMetadata(withLocalKeywords(withLocalCover(stripSnapshotFields(game)))))
   approvedCatalogCache = {
     expiresAt: Date.now() + APPROVED_CATALOG_TTL_MS,
     games: dedupeGames([...upstreamGames, ...localOnly]),
@@ -1093,7 +1115,7 @@ function matchThemeGames(
 
 export type CollectionPageData = {
   games: Array<PublicGame>
-  kind: 'platform' | 'theme'
+  kind: 'platform' | 'theme' | 'genre'
   platformName?: string
   total: number
 }
@@ -1112,7 +1134,11 @@ export const getCollectionPageData = createServerFn({ method: 'GET' })
         ? catalog
             .filter((game) => game.platform === def.platformName)
             .sort((a, b) => (b.plays_count ?? 0) - (a.plays_count ?? 0))
-        : matchThemeGames(catalog, def.id)
+        : def.kind === 'genre'
+          ? catalog
+              .filter((game) => game.categories?.includes(def.categoryName ?? ''))
+              .sort((a, b) => (b.plays_count ?? 0) - (a.plays_count ?? 0))
+          : matchThemeGames(catalog, def.id)
 
     return {
       games: games.slice(0, 240),
@@ -1135,6 +1161,30 @@ export const getSeriesIndexData = createServerFn({ method: 'GET' }).handler(
     const catalog = getSnapshotCatalog()
     const entries = SERIES_COLLECTIONS.map((def) => {
       const games = matchThemeGames(catalog, def.id)
+      return {
+        id: def.id,
+        total: games.length,
+        topGame: games[0] ?? null,
+        plays: games.reduce((sum, game) => sum + (game.plays_count ?? 0), 0),
+      }
+    })
+      .filter((entry) => entry.total > 0)
+      .sort((a, b) => b.plays - a.plays)
+      .map(({ plays: _plays, ...entry }) => entry)
+
+    return { entries } satisfies { entries: Array<SeriesIndexEntry> }
+  },
+)
+
+// Genre index (/genres): every genre collection with its game count
+// and most-played cover, ordered by total plays across the genre.
+export const getGenreIndexData = createServerFn({ method: 'GET' }).handler(
+  async () => {
+    const catalog = getSnapshotCatalog()
+    const entries = GENRE_COLLECTIONS.map((def) => {
+      const games = catalog
+        .filter((game) => game.categories?.includes(def.categoryName ?? ''))
+        .sort((a, b) => (b.plays_count ?? 0) - (a.plays_count ?? 0))
       return {
         id: def.id,
         total: games.length,

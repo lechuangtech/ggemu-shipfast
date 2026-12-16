@@ -15,6 +15,7 @@ import {
   gameCardPreviewHandlers,
 } from '#/components/game-card-preview'
 import { SiteLayout } from '#/components/site-layout'
+import { GENRE_COLLECTIONS } from '#/lib/collections'
 import { isApprovedGameId } from '#/lib/game-policy'
 import { trackGameEvent } from '#/lib/analytics'
 import { saveRecentPlayedGame } from '#/components/home/recent-played-games'
@@ -445,7 +446,7 @@ function LocalizedGameDetailPage() {
                 </section>
               ) : null}
 
-              <TagSection emptyText={t.noData} items={categories} title={t.categories} />
+              <TagSection emptyText={t.noData} items={categories} locale={lang} title={t.categories} />
               <TagSection emptyText={t.noData} items={languages} title={t.languages} />
             </aside>
           </section>
@@ -1316,10 +1317,12 @@ function Fact({
 function TagSection({
   emptyText,
   items,
+  locale,
   title,
 }: {
   emptyText: string
   items: Array<string>
+  locale?: Locale
   title: string
 }) {
   return (
@@ -1330,11 +1333,25 @@ function TagSection({
       </h2>
       <div className="mt-3 flex flex-wrap gap-2">
         {items.length > 0 ? (
-          items.map((item) => (
-            <span className="badge badge-outline" key={item}>
-              {item}
-            </span>
-          ))
+          items.map((item) => {
+            const genre = locale
+              ? GENRE_COLLECTIONS.find((def) => def.categoryName === item)
+              : undefined
+            return genre && locale ? (
+              <Link
+                className="badge badge-outline transition hover:bg-primary hover:text-primary-content"
+                key={item}
+                params={{ collectionId: genre.id, locale }}
+                to="/$locale/platform/$collectionId"
+              >
+                {genre.title[locale].replace(/游戏$| Games$|ゲーム$/, '')}
+              </Link>
+            ) : (
+              <span className="badge badge-outline" key={item}>
+                {item}
+              </span>
+            )
+          })
         ) : (
           <span className="text-sm text-base-content/50">{emptyText}</span>
         )}

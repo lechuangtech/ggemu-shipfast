@@ -127,6 +127,12 @@ export function SiteLayout({
                   </Link>
                 </li>
                 <li>
+                  <Link params={{ locale }} to="/$locale/genres">
+                    <i className="ri-shape-line" />
+                    {t.genres}
+                  </Link>
+                </li>
+                <li>
                   <Link params={{ locale }} to="/$locale/two-player">
                     <i className="ri-group-line" />
                     {t.twoPlayer}
@@ -307,6 +313,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               >
                 <i className="ri-stack-line mr-1" />
                 {t.series}
+              </Link>
+              <Link
+                className="link-hover link"
+                params={{ locale }}
+                to="/$locale/genres"
+              >
+                <i className="ri-shape-line mr-1" />
+                {t.genres}
               </Link>
               <Link
                 className="link-hover link"
