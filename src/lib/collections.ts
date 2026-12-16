@@ -17,6 +17,9 @@ export type CollectionDef = {
   // Theme collections that are game series also appear on the
   // /$locale/series index page.
   isSeries?: boolean
+  // Theme collections that are search-intent topics also appear on the
+  // /$locale/topics index page.
+  isTopic?: boolean
   title: LocalizedText
   intro: LocalizedText
 }
@@ -251,6 +254,7 @@ export const THEME_COLLECTIONS: Array<CollectionDef> = [
   {
     id: 'mahjong',
     kind: 'theme',
+    isTopic: true,
     title: {
       'zh-CN': '麻将游戏',
       en: 'Mahjong Games',
@@ -567,6 +571,68 @@ export const GENRE_COLLECTIONS: Array<CollectionDef> = [
     { 'zh-CN': '游戏王、炉石式对战和各种纸牌——抽牌的瞬间，心跳加速。', en: 'Yu-Gi-Oh! duels and classic card games — nothing beats the draw.', ja: '遊戯王デュエルと定番カードゲーム——ドローの瞬間が一番熱い。' }),
 ]
 
+// Topic collections: search-intent themes (superheroes, ninja, soccer...)
+// matched by title in matchThemeGames. Index at /$locale/topics, detail
+// pages reuse /$locale/platform/$collectionId.
+export const TOPIC_COLLECTIONS: Array<CollectionDef> = [
+  ...THEME_COLLECTIONS.filter((collection) => collection.isTopic),
+  {
+    id: 'superhero',
+    kind: 'theme',
+    isTopic: true,
+    title: { 'zh-CN': '超级英雄游戏', en: 'Superhero Games', ja: 'スーパーヒーローゲーム' },
+    intro: {
+      'zh-CN': '蜘蛛侠、蝙蝠侠、绿巨人、美国队长——漫威与 DC 的英雄们，从街机打到掌机，披风一甩就是一页。',
+      en: 'Spider-Man, Batman, Hulk, Captain America — Marvel and DC heroes from arcade to handheld.',
+      ja: 'スパイダーマン、バットマン、ハルク——マーベルとDCのヒーローたち。',
+    },
+  },
+  {
+    id: 'ninja',
+    kind: 'theme',
+    isTopic: true,
+    title: { 'zh-CN': '忍者游戏', en: 'Ninja Games', ja: '忍者ゲーム' },
+    intro: {
+      'zh-CN': '火影忍者、忍者神龟、天诛——手里剑与忍术的世界，影分身之术，开始。',
+      en: 'Naruto, Teenage Mutant Ninja Turtles, Tenchu — shuriken, stealth and shadow clones.',
+      ja: 'ナルト、タートルズ、天誅——手裏剣と忍術の世界。',
+    },
+  },
+  {
+    id: 'basketball',
+    kind: 'theme',
+    isTopic: true,
+    title: { 'zh-CN': '篮球游戏', en: 'Basketball Games', ja: 'バスケットボールゲーム' },
+    intro: {
+      'zh-CN': '灌篮高手、热血篮球、NBA——街头三对三还是全场五对五，球进筐的声音最治愈。',
+      en: 'Slam Dunk, Nekketsu street basket, NBA — streetball or full court, nothing beats the swish.',
+      ja: 'スラムダンク、熱血バスケ、NBA——シュートが決まる音が最高。',
+    },
+  },
+  {
+    id: 'soccer',
+    kind: 'theme',
+    isTopic: true,
+    title: { 'zh-CN': '足球游戏', en: 'Soccer Games', ja: 'サッカーゲーム' },
+    intro: {
+      'zh-CN': '实况足球、FIFA、热血足球——从红白机到 PS1 的绿茵场，世界波走起。',
+      en: 'Winning Eleven, FIFA, Nekketsu soccer — the beautiful game from Famicom to PS1.',
+      ja: 'ウイニングイレブン、FIFA、熱血サッカー——ファミコンからPS1のピッチ。',
+    },
+  },
+  {
+    id: 'robot-mecha',
+    kind: 'theme',
+    isTopic: true,
+    title: { 'zh-CN': '机甲高达游戏', en: 'Robot & Mecha Games', ja: 'ロボット・メカゲーム' },
+    intro: {
+      'zh-CN': '超级机器人大战、高达、变形金刚——钢铁巨人的浪漫，男人的减速带。',
+      en: 'Super Robot Wars, Gundam, Transformers — the romance of giant steel.',
+      ja: 'スーパーロボット大戦、ガンダム、トランスフォーマー——巨大ロボットの浪漫。',
+    },
+  },
+]
+
 export const SERIES_COLLECTIONS = THEME_COLLECTIONS.filter(
   (collection) => collection.isSeries,
 )
@@ -591,6 +657,7 @@ export function getCollectionDef(id: string): CollectionDef | null {
     PLATFORM_COLLECTIONS.find((collection) => collection.id === id) ??
     THEME_COLLECTIONS.find((collection) => collection.id === id) ??
     GENRE_COLLECTIONS.find((collection) => collection.id === id) ??
+    TOPIC_COLLECTIONS.find((collection) => collection.id === id) ??
     null
   )
 }

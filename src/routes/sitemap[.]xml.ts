@@ -3,6 +3,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import {
   FC_CARTRIDGES_ID,
   GENRE_COLLECTIONS,
+  TOPIC_COLLECTIONS,
   PLATFORM_COLLECTIONS,
   THEME_COLLECTIONS,
 } from '#/lib/collections'
@@ -16,6 +17,7 @@ const SITEMAP_COLLECTION_IDS = [
   ...PLATFORM_COLLECTIONS.map((collection) => collection.id),
   ...THEME_COLLECTIONS.map((collection) => collection.id),
   ...GENRE_COLLECTIONS.map((collection) => collection.id),
+  ...TOPIC_COLLECTIONS.map((collection) => collection.id),
   FC_CARTRIDGES_ID,
 ]
 
@@ -230,6 +232,13 @@ function buildSitemapEntries(
       locale,
       loc: toAbsoluteLocalizedUrl(origin, locale, '/genres'),
       path: '/genres',
+      changefreq: 'weekly',
+      priority: 0.8,
+    })
+    entries.push({
+      locale,
+      loc: toAbsoluteLocalizedUrl(origin, locale, '/topics'),
+      path: '/topics',
       changefreq: 'weekly',
       priority: 0.8,
     })

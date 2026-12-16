@@ -56,10 +56,11 @@ function edgeCacheKey(request: Request): string | null {
     return paramKeys.length === 0 ? url.href : null
   }
 
-  // /{locale}/series, /{locale}/genres and /{locale}/two-player
+  // /{locale}/series, /{locale}/genres, /{locale}/topics, /{locale}/two-player
   if (
     (segments[1] === 'series' ||
       segments[1] === 'genres' ||
+      segments[1] === 'topics' ||
       segments[1] === 'two-player') &&
     segments.length === 2
   ) {

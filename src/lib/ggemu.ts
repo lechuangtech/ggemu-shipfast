@@ -11,7 +11,7 @@ import localDescriptions from '../../config/local-descriptions.json'
 import localGames from '../../config/local-games.json'
 import heroOverrides from '../../config/hero-overrides.json'
 import rankingsData from '../../config/rankings-data.json'
-import { GENRE_COLLECTIONS, SERIES_COLLECTIONS, getCollectionDef } from './collections'
+import { GENRE_COLLECTIONS, SERIES_COLLECTIONS, TOPIC_COLLECTIONS, getCollectionDef } from './collections'
 
 const API_BASE_URL = 'https://ggemu.com'
 
@@ -1126,6 +1126,21 @@ function matchThemeGames(
       nameOf(game).includes('逆转裁判') || /ace attorney|phoenix wright/i.test(nameOf(game)),
     'metal-gear': (game) =>
       nameOf(game).includes('合金装备') || /metal gear/i.test(nameOf(game)),
+    // Topic matchers key on the title only: keywords are too noisy for
+    // these (e.g. every pinball game mentions basketball in keywords).
+    superhero: (game) =>
+      /蜘蛛侠|蝙蝠侠|绿巨人|美国队长|钢铁侠|恶灵骑士|死侍|金刚狼|正义联盟|复仇者|spider-?man|batman|superman|x-men|incredible hulk|captain america|iron man|ghost rider|deadpool|wolverine|justice league|avengers/i.test(
+        nameOf(game),
+      ),
+    ninja: (game) => nameOf(game).includes('忍者') || /ninja/i.test(nameOf(game)),
+    basketball: (game) =>
+      /篮球|灌篮|basketball|slam dunk|street basket|\bnba\b/i.test(nameOf(game)),
+    soccer: (game) =>
+      /足球|soccer|football|fifa|实况|winning eleven|pro evolution/i.test(nameOf(game)),
+    'robot-mecha': (game) =>
+      /高达|变形金刚|机器人大战|装甲核心|gundam|transformers|super robot|custom robo|armored core/i.test(
+        nameOf(game),
+      ),
   }
 
   const matcher = matchers[themeId]
@@ -1208,6 +1223,28 @@ export const getGenreIndexData = createServerFn({ method: 'GET' }).handler(
       const games = catalog
         .filter((game) => game.categories?.includes(def.categoryName ?? ''))
         .sort((a, b) => (b.plays_count ?? 0) - (a.plays_count ?? 0))
+      return {
+        id: def.id,
+        total: games.length,
+        topGame: games[0] ?? null,
+        plays: games.reduce((sum, game) => sum + (game.plays_count ?? 0), 0),
+      }
+    })
+      .filter((entry) => entry.total > 0)
+      .sort((a, b) => b.plays - a.plays)
+      .map(({ plays: _plays, ...entry }) => entry)
+
+    return { entries } satisfies { entries: Array<SeriesIndexEntry> }
+  },
+)
+
+// Topic index (/topics): search-intent topic collections with counts
+// and most-played covers, ordered by total plays.
+export const getTopicIndexData = createServerFn({ method: 'GET' }).handler(
+  async () => {
+    const catalog = getSnapshotCatalog()
+    const entries = TOPIC_COLLECTIONS.map((def) => {
+      const games = matchThemeGames(catalog, def.id)
       return {
         id: def.id,
         total: games.length,

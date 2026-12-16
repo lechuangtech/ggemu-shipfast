@@ -325,6 +325,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <Link
                 className="link-hover link"
                 params={{ locale }}
+                to="/$locale/topics"
+              >
+                <i className="ri-fire-line mr-1" />
+                {t.topics}
+              </Link>
+              <Link
+                className="link-hover link"
+                params={{ locale }}
                 to="/$locale/two-player"
               >
                 <i className="ri-group-line mr-1" />
