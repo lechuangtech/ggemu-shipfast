@@ -298,7 +298,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-base-content/45">
               {t.explore}
             </p>
-            <div className="flex flex-col items-start gap-2">
+            <div className="grid grid-cols-2 items-start gap-x-6 gap-y-2.5 sm:grid-cols-3 md:grid-cols-2 lg:grid-cols-3">
               <Link className="link-hover link" params={{ locale }} to="/$locale">
                 <i className="ri-home-5-line mr-1" />
                 {t.games}
@@ -404,7 +404,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-base-content/45">
               {t.legal}
             </p>
-            <div className="flex flex-col items-start gap-2">
+            <div className="grid grid-cols-2 items-start gap-x-6 gap-y-2.5 md:grid-cols-1">
               <Link
                 className="link-hover link"
                 params={{ locale }}
