@@ -9,6 +9,7 @@ export const enMessages = {
     series: 'Series',
     genres: 'Genres',
     topics: 'Topics',
+    myGames: 'My Games',
     twoPlayer: '2 Players',
     deals: 'Game Deals',
     live: 'Live',

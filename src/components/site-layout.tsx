@@ -155,6 +155,12 @@ export function SiteLayout({
                   </Link>
                 </li>
                 <li>
+                  <Link params={{ locale }} to="/$locale/my-games">
+                    <i className="ri-heart-line" />
+                    {t.myGames}
+                  </Link>
+                </li>
+                <li>
                   <Link params={{ locale }} to="/$locale/wishlist">
                     <i className="ri-star-line" />
                     {t.wishlist}
@@ -341,6 +347,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <Link
                 className="link-hover link"
                 params={{ locale }}
+                to="/$locale/my-games"
+              >
+                <i className="ri-heart-line mr-1" />
+                {t.myGames}
+              </Link>
+              <Link
+                className="link-hover link"
+                params={{ locale }}
                 to="/$locale/wishlist"
               >
                 <i className="ri-star-line mr-1" />
@@ -410,6 +424,9 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
 
         <div className="mt-8 border-t border-base-300 pt-5">
+          <div className="mb-4">
+            <InstallAppButton locale={locale} />
+          </div>
           <p className="font-medium text-base-content">{t.copyright}</p>
           <p className="mt-2 max-w-5xl leading-6 text-base-content/55">
             {t.disclaimer}
@@ -417,5 +434,55 @@ export function SiteFooter({ locale }: { locale: Locale }) {
         </div>
       </div>
     </footer>
+  )
+}
+
+// Site-level PWA install entry (footer). Uses the beforeinstallprompt
+// captured in __root; renders nothing when install is unavailable or
+// the app is already installed.
+function InstallAppButton({ locale }: { locale: Locale }) {
+  const [prompt, setPrompt] = useState<{
+    prompt: () => Promise<void>
+    userChoice: Promise<{ outcome: string }>
+  } | null>(null)
+
+  useEffect(() => {
+    const sync = () => {
+      const stored = (
+        window as unknown as { __GGEMU_INSTALL_PROMPT__?: unknown }
+      ).__GGEMU_INSTALL_PROMPT__
+      setPrompt(
+        stored && typeof stored === 'object'
+          ? (stored as { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> })
+          : null,
+      )
+    }
+    sync()
+    window.addEventListener('ggemu:installprompt', sync)
+    return () => window.removeEventListener('ggemu:installprompt', sync)
+  }, [])
+
+  if (!prompt) return null
+
+  const label =
+    locale === 'zh-CN'
+      ? '安装 RetroPlay 到桌面'
+      : locale === 'ja'
+        ? 'RetroPlayをインストール'
+        : 'Install RetroPlay'
+
+  return (
+    <button
+      className="btn btn-primary btn-sm"
+      onClick={async () => {
+        await prompt.prompt()
+        await prompt.userChoice
+        setPrompt(null)
+      }}
+      type="button"
+    >
+      <i className="ri-download-2-line" aria-hidden="true" />
+      {label}
+    </button>
   )
 }

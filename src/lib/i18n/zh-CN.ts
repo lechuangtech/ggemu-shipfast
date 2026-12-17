@@ -9,6 +9,7 @@ export const zhCnMessages = {
     series: '游戏系列',
     genres: '游戏类型',
     topics: '游戏专题',
+    myGames: '我的游戏',
     twoPlayer: '双人游戏',
     deals: '游戏折扣',
     live: '游戏直播',

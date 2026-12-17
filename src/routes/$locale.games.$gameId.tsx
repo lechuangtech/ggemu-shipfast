@@ -16,6 +16,7 @@ import {
 } from '#/components/game-card-preview'
 import { SiteLayout } from '#/components/site-layout'
 import { GENRE_COLLECTIONS } from '#/lib/collections'
+import { FavoriteButton, favoriteFromGame } from '#/components/favorites'
 import { isApprovedGameId } from '#/lib/game-policy'
 import { trackGameEvent } from '#/lib/analytics'
 import { saveRecentPlayedGame } from '#/components/home/recent-played-games'
@@ -384,6 +385,7 @@ function LocalizedGameDetailPage() {
                   {t.play}
                 </a>
                 <div className="grid grid-cols-2 gap-3 sm:contents">
+                  <FavoriteButton game={favoriteFromGame(game, gameId)} lang={lang} />
                   <GameInstallButton labels={t} manifestHref={manifestHref} />
                   <GameShareActions
                     canonicalUrl={canonicalUrl}

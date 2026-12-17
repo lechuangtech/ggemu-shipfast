@@ -50,12 +50,12 @@ function buildManifest(request: Request): WebAppManifest {
     name,
     description,
     icons: buildIcons(),
-    id: startUrl,
+    id: '/',
     start_url: startUrl,
     scope: getScope(startUrl),
     display: 'standalone',
-    theme_color: '#000000',
-    background_color: '#ffffff',
+    theme_color: '#111827',
+    background_color: '#111827',
     prefer_related_applications: false,
   }
 }
@@ -83,7 +83,7 @@ function getSearchValue(url: URL, key: string) {
 
 function normalizeStartUrl(value: string) {
   if (!value) {
-    return '/'
+    return '/zh-CN'
   }
 
   try {

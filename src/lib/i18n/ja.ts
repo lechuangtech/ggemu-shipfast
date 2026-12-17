@@ -9,6 +9,7 @@ export const jaMessages = {
     series: 'シリーズ',
     genres: 'ジャンル',
     topics: '特集',
+    myGames: 'マイゲーム',
     twoPlayer: '2人プレイ',
     deals: 'ゲームセール',
     live: 'ゲーム配信',

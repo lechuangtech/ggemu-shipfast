@@ -6,7 +6,7 @@ import { getI18n } from '#/lib/i18n'
 import { isApprovedGameId } from '#/lib/game-policy'
 
 const RECENT_PLAYED_GAMES_KEY = 'ggemu-recent-played-games'
-const RECENT_PLAYED_GAMES_LIMIT = 4
+const RECENT_PLAYED_GAMES_LIMIT = 24
 
 export type RecentPlayedGame = {
   cover?: string
@@ -48,7 +48,7 @@ export function RecentPlayedGamesSection({
           {getI18n(lang).home.recentlyPlayed}
         </h2>
         <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {games.map((game) => (
+          {games.slice(0, 4).map((game) => (
             <RecentPlayedGameCard game={game} key={game.id} lang={lang} />
           ))}
         </div>

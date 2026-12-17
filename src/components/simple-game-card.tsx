@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 
 import type { Locale, PublicGame } from '#/lib/ggemu'
+import { FavoriteHeart, favoriteFromGame } from '#/components/favorites'
 
 // Compact game card shared by the rankings, collection and home-rail
 // sections (the catalog grid keeps its own richer card in home/shared).
@@ -48,6 +49,7 @@ export function SimpleGameCard({
             {rank}
           </span>
         ) : null}
+        <FavoriteHeart game={favoriteFromGame(game, gameId)} lang={lang} />
       </figure>
       <div className="card-body gap-1 p-3">
         <h3 className="line-clamp-2 min-h-10 text-sm font-semibold leading-snug">

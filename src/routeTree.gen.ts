@@ -27,6 +27,7 @@ import { Route as LocaleRankingsRouteImport } from './routes/$locale.rankings'
 import { Route as LocaleRandomRouteImport } from './routes/$locale.random'
 import { Route as LocalePrivacyPolicyRouteImport } from './routes/$locale.privacy-policy'
 import { Route as LocalePlayMyRomRouteImport } from './routes/$locale.play-my-rom'
+import { Route as LocaleMyGamesRouteImport } from './routes/$locale.my-games'
 import { Route as LocaleLiveRouteImport } from './routes/$locale.live'
 import { Route as LocaleGenresRouteImport } from './routes/$locale.genres'
 import { Route as LocaleDealsRouteImport } from './routes/$locale.deals'
@@ -132,6 +133,11 @@ const LocalePlayMyRomRoute = LocalePlayMyRomRouteImport.update({
   path: '/play-my-rom',
   getParentRoute: () => LocaleRoute,
 } as any)
+const LocaleMyGamesRoute = LocaleMyGamesRouteImport.update({
+  id: '/my-games',
+  path: '/my-games',
+  getParentRoute: () => LocaleRoute,
+} as any)
 const LocaleLiveRoute = LocaleLiveRouteImport.update({
   id: '/live',
   path: '/live',
@@ -218,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/$locale/deals': typeof LocaleDealsRoute
   '/$locale/genres': typeof LocaleGenresRoute
   '/$locale/live': typeof LocaleLiveRoute
+  '/$locale/my-games': typeof LocaleMyGamesRoute
   '/$locale/play-my-rom': typeof LocalePlayMyRomRoute
   '/$locale/privacy-policy': typeof LocalePrivacyPolicyRoute
   '/$locale/random': typeof LocaleRandomRoute
@@ -252,6 +259,7 @@ export interface FileRoutesByTo {
   '/$locale/deals': typeof LocaleDealsRoute
   '/$locale/genres': typeof LocaleGenresRoute
   '/$locale/live': typeof LocaleLiveRoute
+  '/$locale/my-games': typeof LocaleMyGamesRoute
   '/$locale/play-my-rom': typeof LocalePlayMyRomRoute
   '/$locale/privacy-policy': typeof LocalePrivacyPolicyRoute
   '/$locale/random': typeof LocaleRandomRoute
@@ -287,6 +295,7 @@ export interface FileRoutesById {
   '/$locale/deals': typeof LocaleDealsRoute
   '/$locale/genres': typeof LocaleGenresRoute
   '/$locale/live': typeof LocaleLiveRoute
+  '/$locale/my-games': typeof LocaleMyGamesRoute
   '/$locale/play-my-rom': typeof LocalePlayMyRomRoute
   '/$locale/privacy-policy': typeof LocalePrivacyPolicyRoute
   '/$locale/random': typeof LocaleRandomRoute
@@ -323,6 +332,7 @@ export interface FileRouteTypes {
     | '/$locale/deals'
     | '/$locale/genres'
     | '/$locale/live'
+    | '/$locale/my-games'
     | '/$locale/play-my-rom'
     | '/$locale/privacy-policy'
     | '/$locale/random'
@@ -357,6 +367,7 @@ export interface FileRouteTypes {
     | '/$locale/deals'
     | '/$locale/genres'
     | '/$locale/live'
+    | '/$locale/my-games'
     | '/$locale/play-my-rom'
     | '/$locale/privacy-policy'
     | '/$locale/random'
@@ -391,6 +402,7 @@ export interface FileRouteTypes {
     | '/$locale/deals'
     | '/$locale/genres'
     | '/$locale/live'
+    | '/$locale/my-games'
     | '/$locale/play-my-rom'
     | '/$locale/privacy-policy'
     | '/$locale/random'
@@ -555,6 +567,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LocalePlayMyRomRouteImport
       parentRoute: typeof LocaleRoute
     }
+    '/$locale/my-games': {
+      id: '/$locale/my-games'
+      path: '/my-games'
+      fullPath: '/$locale/my-games'
+      preLoaderRoute: typeof LocaleMyGamesRouteImport
+      parentRoute: typeof LocaleRoute
+    }
     '/$locale/live': {
       id: '/$locale/live'
       path: '/live'
@@ -685,6 +704,7 @@ interface LocaleRouteChildren {
   LocaleDealsRoute: typeof LocaleDealsRoute
   LocaleGenresRoute: typeof LocaleGenresRoute
   LocaleLiveRoute: typeof LocaleLiveRoute
+  LocaleMyGamesRoute: typeof LocaleMyGamesRoute
   LocalePlayMyRomRoute: typeof LocalePlayMyRomRoute
   LocalePrivacyPolicyRoute: typeof LocalePrivacyPolicyRoute
   LocaleRandomRoute: typeof LocaleRandomRoute
@@ -706,6 +726,7 @@ const LocaleRouteChildren: LocaleRouteChildren = {
   LocaleDealsRoute: LocaleDealsRoute,
   LocaleGenresRoute: LocaleGenresRoute,
   LocaleLiveRoute: LocaleLiveRoute,
+  LocaleMyGamesRoute: LocaleMyGamesRoute,
   LocalePlayMyRomRoute: LocalePlayMyRomRoute,
   LocalePrivacyPolicyRoute: LocalePrivacyPolicyRoute,
   LocaleRandomRoute: LocaleRandomRoute,

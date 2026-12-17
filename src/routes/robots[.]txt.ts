@@ -21,6 +21,7 @@ function buildRobotsTxt(origin: string) {
 Disallow: /*/games/*/play
 Disallow: /*/random
 Disallow: /*/play-my-rom
+Disallow: /*/my-games
 Disallow: /*/live
 Sitemap: ${origin}/sitemap.xml
 `
