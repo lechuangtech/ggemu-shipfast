@@ -80,8 +80,8 @@ export function SiteLayout({
   return (
     <main className="min-h-screen bg-base-100 text-base-content">
       <header className="sticky top-0 z-40 border-b border-base-300/70 bg-base-100/90 backdrop-blur">
-        <div className="navbar mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="navbar-start">
+        <div className="navbar mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
+          <div className="navbar-start w-auto shrink-0">
             <Link
               className="flex min-w-0 items-center gap-3"
               params={{ locale }}
@@ -106,8 +106,8 @@ export function SiteLayout({
           </div>
 
           {hideHeaderNav ? null : (
-            <nav className="navbar-center hidden lg:flex">
-              <ul className="menu menu-horizontal gap-1 px-1">
+            <nav className="navbar-center hidden min-w-0 flex-1 lg:flex">
+              <ul className="menu menu-horizontal flex-nowrap gap-0.5 overflow-x-auto px-1 [&_a]:whitespace-nowrap [&_a]:px-2 [&_a]:text-sm [&_i]:hidden min-[1700px]:[&_i]:inline">
                 <li>
                   <Link params={{ locale }} to="/$locale">
                     <i className="ri-home-5-line" />
@@ -182,7 +182,7 @@ export function SiteLayout({
             </nav>
           )}
 
-          <div className="navbar-end gap-2">
+          <div className="navbar-end w-auto shrink-0 gap-2">
             {headerActions}
 
             {canSwitchTheme ? (
@@ -193,7 +193,7 @@ export function SiteLayout({
                 ref={themeMenuRef}
               >
                 <summary
-                  className="btn btn-sm btn-ghost border border-base-300"
+                  className="btn btn-sm btn-ghost shrink-0 whitespace-nowrap border border-base-300"
                   onClick={(event) => {
                     event.preventDefault()
                     setIsThemeMenuOpen((isOpen) => !isOpen)
@@ -230,7 +230,7 @@ export function SiteLayout({
               ref={localeMenuRef}
             >
               <summary
-                className="btn btn-sm btn-ghost border border-base-300"
+                className="btn btn-sm btn-ghost shrink-0 whitespace-nowrap border border-base-300"
                 onClick={(event) => {
                   event.preventDefault()
                   setIsLocaleMenuOpen((isOpen) => !isOpen)
