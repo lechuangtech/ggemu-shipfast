@@ -217,7 +217,7 @@ export function HomeHeroCarousel({
     <section className="bg-base-200">
       <div className="relative mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
         <div
-          className="relative touch-pan-y overflow-hidden rounded-box bg-black shadow"
+          className="rp-hero-glow relative touch-pan-y overflow-hidden rounded-box bg-black shadow"
           onClickCapture={handleClickCapture}
           onTouchCancel={handleTouchEnd}
           onTouchEnd={handleTouchEnd}
@@ -234,7 +234,7 @@ export function HomeHeroCarousel({
                 : 'transform 480ms cubic-bezier(0.22, 0.9, 0.28, 1)',
             }}
           >
-            {games.map((game) => {
+            {games.map((game, slideIndex) => {
               const gameId = game.url_slug || game._id || ''
 
               return (
@@ -254,7 +254,10 @@ export function HomeHeroCarousel({
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 p-4 sm:p-6">
-                    <div className="min-w-0">
+                    <div
+                      className={slideIndex === index ? 'rp-rise min-w-0' : 'min-w-0'}
+                      key={slideIndex === index ? `active-${index}` : 'idle'}
+                    >
                       <p className="text-xs font-medium uppercase tracking-wide text-white/70">
                         {game.platform}
                       </p>

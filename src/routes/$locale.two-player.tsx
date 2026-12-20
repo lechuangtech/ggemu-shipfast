@@ -137,7 +137,7 @@ function TwoPlayerPage() {
           </ol>
         </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-5">
+        <div className="mt-6 rp-stagger grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-5">
           {data.phonePad.map((game) => (
             <SimpleGameCard
               game={game}
@@ -151,7 +151,7 @@ function TwoPlayerPage() {
         <h2 className="mt-10 text-xl font-semibold text-base-content">
           {t.allTitle}
         </h2>
-        <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-5">
+        <div className="mt-4 rp-stagger grid grid-cols-3 gap-2 sm:gap-4 lg:grid-cols-5">
           {data.games.map((game) => (
             <SimpleGameCard
               game={game}

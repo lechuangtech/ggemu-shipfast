@@ -101,7 +101,11 @@ export function FavoriteButton({
       onClick={() => toggleFavorite(game)}
       type="button"
     >
-      <i className={active ? 'ri-heart-fill' : 'ri-heart-line'} aria-hidden="true" />
+      <i
+        className={active ? 'ri-heart-fill rp-pop' : 'ri-heart-line'}
+        aria-hidden="true"
+        key={String(active)}
+      />
       {active ? t.remove : t.add}
     </button>
   )
@@ -136,7 +140,11 @@ export function FavoriteHeart({
       }}
       type="button"
     >
-      <i className={active ? 'ri-heart-fill' : 'ri-heart-line'} aria-hidden="true" />
+      <i
+        className={active ? 'ri-heart-fill rp-pop' : 'ri-heart-line'}
+        aria-hidden="true"
+        key={String(active)}
+      />
     </button>
   )
 }

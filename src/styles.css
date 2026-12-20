@@ -20,3 +20,66 @@ body {
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
+
+/* Motion system (2026-12-20, from Hosu's X-post study; see
+   custom skill retroplay-motion-design). Pure CSS transform/opacity,
+   no animation libraries; everything stills under reduced-motion. */
+@keyframes rp-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes rp-pop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+.rp-rise { animation: rp-rise 0.5s ease-out both; }
+.rp-pop { animation: rp-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* Staggered card entrance inside a grid/rail container. */
+.rp-stagger > * { animation: rp-rise 0.45s ease-out both; }
+.rp-stagger > *:nth-child(2) { animation-delay: 55ms; }
+.rp-stagger > *:nth-child(3) { animation-delay: 110ms; }
+.rp-stagger > *:nth-child(4) { animation-delay: 165ms; }
+.rp-stagger > *:nth-child(5) { animation-delay: 220ms; }
+.rp-stagger > *:nth-child(6) { animation-delay: 275ms; }
+.rp-stagger > *:nth-child(7) { animation-delay: 330ms; }
+.rp-stagger > *:nth-child(8) { animation-delay: 385ms; }
+.rp-stagger > *:nth-child(n + 9) { animation-delay: 440ms; }
+
+/* Game card: press feedback + cover shine sweep on hover. */
+.rp-card { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.rp-card:active { transform: scale(0.985); }
+.rp-cover { position: relative; overflow: hidden; }
+.rp-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.18) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.rp-card:hover .rp-cover::after {
+  transition: transform 0.7s ease;
+  transform: translateX(120%);
+}
+.rp-card:hover .rp-cover img { transform: scale(1.05); }
+.rp-cover img { transition: transform 0.3s ease; }
+
+/* Hero warm glow accent (one light source, top-right). */
+.rp-hero-glow::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  right: -140px;
+  top: -220px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 176, 66, 0.35), transparent 65%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-rise, .rp-pop, .rp-stagger > * { animation: none; }
+  .rp-card, .rp-cover img, .rp-card:hover .rp-cover::after { transition: none; }
+}

@@ -90,7 +90,7 @@ function MyGamesPage() {
           </span>
         </h2>
         {favorites.length > 0 ? (
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-3 rp-stagger grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {favorites.map((game) => (
               <GameTile game={game} key={game.id} lang={lang} showHeart />
             ))}
@@ -107,7 +107,7 @@ function MyGamesPage() {
           </span>
         </h2>
         {recent.length > 0 ? (
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="mt-3 rp-stagger grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {recent.map((game) => (
               <GameTile game={game} key={game.id} lang={lang} />
             ))}

@@ -337,7 +337,7 @@ function HomeBlogPostCard({
 
   return (
     <Link
-      className="group overflow-hidden rounded-lg border border-base-300 bg-base-100 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
+      className="rp-card group overflow-hidden rounded-lg border border-base-300 bg-base-100 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
       params={{ blogId: id, locale: lang }}
       to="/$locale/blog/$blogId"
     >
@@ -378,13 +378,13 @@ function GameCard({ game, lang }: { game: PublicGame; lang: Locale }) {
 
   return (
     <Link
-      className="card card-compact group h-full overflow-hidden border border-base-300 bg-base-100 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
+      className="rp-card card card-compact group h-full overflow-hidden border border-base-300 bg-base-100 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg"
       {...gameCardPreviewHandlers}
       params={{ gameId, locale: lang }}
       search={{}}
       to="/$locale/games/$gameId"
     >
-      <figure className="relative aspect-[4/3] bg-base-300">
+      <figure className="rp-cover relative aspect-[4/3] bg-base-300">
         {game.game_cover ? (
           <img
             alt={game.name ?? 'Game cover'}
