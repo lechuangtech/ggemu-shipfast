@@ -251,7 +251,7 @@ export function PhonePadHost({ locale }: { locale: Locale }) {
               <button className="btn btn-primary btn-sm flex-1" onClick={() => setOpen(false)} type="button">
                 {t.close}
               </button>
-              <button className="btn btn-sm border border-white/25 text-white/80 hover:bg-white/10" onClick={endSession} type="button">
+              <button className="btn btn-sm border border-white/25 bg-transparent text-white/80 hover:bg-white/10 hover:text-white" onClick={endSession} type="button">
                 {t.endSession}
               </button>
             </div>
