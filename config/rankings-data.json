@@ -1,9 +1,40 @@
 {
-  "generated_at": "2026-12-10T20:16:55.942Z",
+  "generated_at": "2026-12-24T21:18:03.172Z",
   "history_days": 14,
   "latest": [
-    "geometry-dash-hd-html5-2013",
+    "are-we-there-yet-html5-2026",
+    "hugrush-html5-2026",
     "counter-strike-html5",
+    "qing-mian-html5-2026",
+    "storm-spike-html5-2026",
+    "storm-soccer-html5-2026",
+    "too-close-html5-2026",
+    "jie-ji-shui-hu-zhuan-html5-1997",
+    "medal-of-honor-infiltrator-cn-gba-2002",
+    "huan-le-liu-he-yi-arcade-2004",
+    "shu-zi-le-yuan-html5-2008",
+    "wang-pai-dui-jue-html5-2008",
+    "sha-yu-da-heng-html5-2008",
+    "tanki-online-html5-2010",
+    "pokemon-z-cn-html5-2025",
+    "pokemon-emerald-seaglass-cn-gba-2024",
+    "pokemon-quetzal-cn-gba-2024",
+    "ex-monopoly-gba-2004",
+    "monopoly-gba-2004",
+    "bu-dao-weng-2-html5-2008",
+    "bu-dao-weng-1-html5-2008",
+    "mu-online-html5-2001",
+    "uncharted-waters-ii-dos-1994",
+    "plants-vs-zombies-hybrid-html5-2024",
+    "hell-rally-html5",
+    "super-bie-qi-html5-2008",
+    "xi-you-dou-niu-html5-2008",
+    "maplestory-html5-2003",
+    "monopoly-nes-1991",
+    "eighty-one-trials-html5-2026",
+    "grand-theft-auto-v-html5-2013",
+    "legend-of-mir-2-html5-2001",
+    "geometry-dash-hd-html5-2013",
     "the-legend-of-zelda-breath-of-the-wild-switch-2017",
     "slay-the-spire-html5-2017",
     "stardew-valley-html5-2016",
@@ -70,38 +101,7 @@
     "carrot-fantasy-extreme-flash-2014",
     "home-sheep-home-2-lost-underground-flash-2012",
     "home-sheep-home-3-flash-2012",
-    "home-sheep-home-2-lost-in-space-flash-2012",
-    "bei-jing-ma-jiang-flash-2008",
-    "bad-piggies-hd-flash-2012",
-    "kof-wing-191-flash",
-    "xin-huan-zhu-zhi-zhe-mo-zi-wei-flash",
-    "governor-of-poker-2-flash-2010",
-    "minecraft-26-html5-2026",
-    "pokemon-ultra-emerald-ash-version-gba-2019",
-    "keep-talking-and-nobody-explodes-html5-2015",
-    "hill-climb-racing-html5-2012",
-    "watch-out-your-behind-hunter-flash",
-    "kuai-le-xi-you-ji-html5-2000",
-    "kartboard-html5-2026",
-    "tui-bi-da-lei-tai-html5",
-    "inuyasha-demon-tournament-special-edition-flash-2005",
-    "slime-morimori-dragon-quest-shogeki-no-shippo-dan-gba-2002",
-    "wan-li-chang-cheng-arcade-2001",
-    "vandyke-arcade-1990",
-    "doraemon-green-planet-the-pounding-great-rescue-gba-2001",
-    "dragon-ball-gt-transformation-cn-gba-2005",
-    "pokemon-heartgold-nds-2009",
-    "pokemon-soulsilver-nds-2009",
-    "pokemon-quetzal-cn-gba-2023",
-    "yoshi-no-banyu-inryoku-gba-2004",
-    "king-of-fighters-10th-anniversary-2005-other-2005",
-    "warioware-twisted-gba-2003",
-    "metal-gear-solid-gbc-2000",
-    "crayon-shin-chan-arashi-o-yobu-enji-snes-1993",
-    "undertale-html5-2015",
-    "crayon-shin-chan-densetsu-no-omake-o-mikke-gba-2004",
-    "brothers-in-arms-symbian-2006",
-    "gunfire-heroes-symbian-2007"
+    "home-sheep-home-2-lost-in-space-flash-2012"
   ],
   "popular": [
     "vice-city-html5-2002",
@@ -111,500 +111,500 @@
     "the-king-of-fighters-97-arcade-1997",
     "ra2web-html5-2026",
     "contra-nes-1988",
-    "murdoku-html5-2026",
     "subway-surf-web-html5-2012",
-    "jian-xia-qing-yuan-wai-chuan-yue-ying-chuan-shuo-html5-2001",
+    "murdoku-html5-2026",
     "taiko-no-tatsujin-taiko-web-html5-2011",
-    "3d-pinball-space-cadet-html5-1995",
-    "warriors-of-fate-ii-arcade-1992",
+    "jian-xia-qing-yuan-wai-chuan-yue-ying-chuan-shuo-html5-2001",
     "cadillacs-and-dinosaurs-arcade-1993",
+    "plants-vs-zombies-hybrid-html5-2024",
+    "warriors-of-fate-ii-arcade-1992",
+    "3d-pinball-space-cadet-html5-1995",
+    "bleach-vs-naruto-35b-flash-2015",
+    "grand-theft-auto-chinatown-wars-nds-2009",
     "super-mario-bros-nes-1985",
     "wow-new-fantasia-arcade-2002",
-    "grand-theft-auto-chinatown-wars-nds-2009",
+    "bfcm-2026-skate-html5-2026",
+    "san-andreas-html5-2004",
+    "grand-theft-auto-v-html5-2013",
+    "plants-vs-zombies-html5-2009",
+    "kartrider-html5-2026",
+    "minecraft-26-html5-2026",
+    "age-of-empires-ii-dos-1999",
+    "mahjong-chao-ji-man-guan-2-arcade-2002",
     "contra-gender-swap-nes-1988",
     "san-guo-qun-ying-zhuan-2-html5-1998",
     "geometry-dash-advance-gba-2025",
-    "age-of-empires-ii-dos-1999",
-    "mahjong-chao-ji-man-guan-2-arcade-2002",
-    "bleach-vs-naruto-35b-flash-2015",
+    "kof-wing-191-flash",
     "neighbours-from-hell-flash-2003",
-    "the-king-of-fighters-98-arcade-1998",
-    "tower-bloxx-flash",
-    "battle-city-nes-1985",
-    "minecraft-26-html5-2026",
     "mahjong-denshi-kiban-html5-1981",
+    "the-king-of-fighters-98-arcade-1998",
+    "tarzan-chuan-tian-guan-2-arcade-1998",
+    "tower-bloxx-flash",
+    "the-king-of-fighters-2002-arcade-2002",
     "pokemon-emerald-gba-2004",
     "governor-of-poker-flash-2005",
-    "the-king-of-fighters-2002-arcade-2002",
+    "battle-city-nes-1985",
     "knights-of-valour-plus-arcade-1999",
-    "tarzan-chuan-tian-guan-2-arcade-1998",
-    "super-mario-bros-4-the-undiscovered-zones-v2-nes-2017",
     "doudizhu-html5-2013",
     "flowline-an-endless-mountain-html5",
-    "commandos-behind-enemy-lines-dos-1998",
+    "super-mario-bros-4-the-undiscovered-zones-v2-nes-2017",
     "xin-jian-xia-qing-yuan-html5-2001",
-    "kof-wing-191-flash",
-    "commandos-dos-1998",
-    "super-mario-3d-world-64-n64-2017",
+    "brotato-html5-2022",
+    "commandos-behind-enemy-lines-dos-1998",
     "tenkai-arcade-1999",
+    "grand-theft-auto-2-ps1-1999",
+    "bleach-vs-naruto-demo-html5-2014",
     "lucky-grand-slam-arcade-1994",
-    "metal-slug-arcade-1996",
     "warriors-of-fate-ii-sanjiansheng-arcade-1993",
+    "super-mario-3d-world-64-n64-2017",
+    "shuang-long-qiang-zhu-3-arcade-1999",
+    "metal-slug-arcade-1996",
+    "commandos-dos-1998",
+    "chao-ji-dou-di-zhu-arcade-2007",
     "metal-slug-x-arcade-1999",
     "my-own-swordsman-tongfu-inn-destiny-flash-2006",
-    "jin-yong-heroes-3-flash-2009",
-    "coin-pusher-html5-2024",
-    "contra-1987-arcade-1987",
     "jianxia-qingyuan-2-html5-2000",
-    "min-guo-jiao-yu-wei-yuan-hui-arcade-1993",
-    "snow-bros-arcade-1990",
-    "shuang-long-qiang-zhu-3-arcade-1999",
-    "snooker-ai-html5",
-    "kartrider-html5-2026",
-    "grand-theft-auto-2-ps1-1999",
-    "assassins-creed-java-2007",
+    "jin-yong-heroes-3-flash-2009",
+    "long-hu-bang-2-arcade-1996",
     "road-rash-dos-1996",
-    "chao-ji-dou-di-zhu-arcade-2007",
+    "assassins-creed-java-2007",
+    "snow-bros-arcade-1990",
+    "contra-1987-arcade-1987",
+    "min-guo-jiao-yu-wei-yuan-hui-arcade-1993",
+    "coin-pusher-html5-2024",
+    "snooker-ai-html5",
+    "tekken-3-ps1-1997",
     "metal-slug-3-arcade-2000",
+    "grand-theft-auto-ps1-1997",
     "the-king-of-fighters-99-arcade-1999",
     "asphalt-6-adrenaline-java-2010",
-    "bleach-vs-naruto-demo-html5-2014",
-    "double-dragon-iii-the-sacred-stones-nes-1991",
-    "tekken-3-ps1-1997",
     "oriental-legend-arcade-1997",
     "need-for-speed-most-wanted-nds-2005",
-    "long-hu-bang-2-arcade-1996",
-    "brotato-html5-2022",
-    "bfcm-2026-skate-html5-2026",
-    "initial-d-another-stage-gba-2003",
     "chinese-paladin-dos-1995",
-    "the-king-of-fighters-kyo-ps1-1998",
-    "circus-charlie-nes-1984",
+    "dad-n-me-flash-2005",
+    "grand-theft-auto-iii-html5-2001",
     "doodle-shooter-html5-2020",
-    "jin-yong-qun-xia-zhuan-dos-1996",
-    "yie-ar-kung-fu-nes-1985",
-    "the-king-of-fighters-95-arcade-1995",
-    "plants-vs-zombies-html5-2009",
-    "tomodachi-collection-nds-2009",
+    "initial-d-another-stage-gba-2003",
+    "double-dragon-iii-the-sacred-stones-nes-1991",
+    "tsukihime-html5-2000",
+    "circus-charlie-nes-1984",
     "call-of-duty-black-ops-nds-2010",
-    "bomberman-nes-1985",
+    "tomodachi-collection-nds-2009",
+    "the-king-of-fighters-kyo-ps1-1998",
+    "jin-yong-qun-xia-zhuan-dos-1996",
     "gals-panic-arcade",
+    "yie-ar-kung-fu-nes-1985",
+    "hollow-knight-html5-2017",
+    "the-king-of-fighters-95-arcade-1995",
+    "bomberman-nes-1985",
+    "angry-birds-2-html5-2015",
     "richman-4-java-2005",
-    "double-dragon-ii-the-revenge-arcade-1988",
-    "pipi-and-bibis-other-1991",
-    "star-3-in-1-arcade-2001",
-    "rhythm-heaven-nds-2008",
-    "rhythm-tengoku-gold-nds-2008",
-    "king-of-gladiator-arcade-2002",
     "winning-eleven-4-ps1-1999",
-    "taiko-no-tatsujin-ds-touch-de-dokodon-nds-2005",
-    "initial-d-ps1-1998",
-    "sword-and-sandals-2-flash-2002",
-    "naruto-shippuden-ultimate-impact-psp-2011",
-    "rich-man-3-dos-1996",
-    "towerbloxx-mycity-java-2006",
-    "grow-cube-flash-2005"
+    "richman-4-dos-1998",
+    "star-3-in-1-arcade-2001",
+    "poker-battle-html5",
+    "legend-of-mir-2-html5-2001"
   ],
   "rising": [
     {
-      "gain": 59949,
+      "gain": 74036,
       "id": "vice-city-html5-2002"
     },
     {
-      "gain": 14144,
+      "gain": 18020,
       "id": "the-king-of-fighters-97-plus-arcade-1997"
     },
     {
-      "gain": 4770,
+      "gain": 6716,
       "id": "sanguosha-html5-2011"
     },
     {
-      "gain": 3255,
+      "gain": 4456,
       "id": "angry-birds-html5-2009"
     },
     {
-      "gain": 2446,
+      "gain": 3911,
+      "id": "plants-vs-zombies-hybrid-html5-2024"
+    },
+    {
+      "gain": 3793,
       "id": "ra2web-html5-2026"
     },
     {
-      "gain": 1995,
-      "id": "subway-surf-web-html5-2012"
-    },
-    {
-      "gain": 1580,
-      "id": "the-king-of-fighters-97-arcade-1997"
-    },
-    {
-      "gain": 1321,
+      "gain": 3128,
       "id": "bleach-vs-naruto-35b-flash-2015"
     },
     {
-      "gain": 1227,
-      "id": "minecraft-26-html5-2026"
-    },
-    {
-      "gain": 1149,
-      "id": "grand-theft-auto-chinatown-wars-nds-2009"
-    },
-    {
-      "gain": 1091,
-      "id": "contra-nes-1988"
-    },
-    {
-      "gain": 1035,
-      "id": "super-mario-bros-nes-1985"
-    },
-    {
-      "gain": 987,
-      "id": "commandos-behind-enemy-lines-dos-1998"
-    },
-    {
-      "gain": 945,
-      "id": "taiko-no-tatsujin-taiko-web-html5-2011"
-    },
-    {
-      "gain": 855,
-      "id": "kof-wing-191-flash"
-    },
-    {
-      "gain": 849,
-      "id": "age-of-empires-ii-dos-1999"
-    },
-    {
-      "gain": 830,
-      "id": "wow-new-fantasia-arcade-2002"
-    },
-    {
-      "gain": 828,
-      "id": "cadillacs-and-dinosaurs-arcade-1993"
-    },
-    {
-      "gain": 777,
-      "id": "mahjong-chao-ji-man-guan-2-arcade-2002"
-    },
-    {
-      "gain": 769,
-      "id": "tarzan-chuan-tian-guan-2-arcade-1998"
-    },
-    {
-      "gain": 671,
-      "id": "kartrider-html5-2026"
-    },
-    {
-      "gain": 566,
-      "id": "the-king-of-fighters-2002-arcade-2002"
-    },
-    {
-      "gain": 554,
-      "id": "brotato-html5-2022"
-    },
-    {
-      "gain": 552,
+      "gain": 2675,
       "id": "bfcm-2026-skate-html5-2026"
     },
     {
-      "gain": 535,
-      "id": "mahjong-denshi-kiban-html5-1981"
+      "gain": 2583,
+      "id": "subway-surf-web-html5-2012"
     },
     {
-      "gain": 520,
-      "id": "bleach-vs-naruto-demo-html5-2014"
-    },
-    {
-      "gain": 514,
-      "id": "neighbours-from-hell-flash-2003"
-    },
-    {
-      "gain": 494,
-      "id": "plants-vs-zombies-html5-2009"
-    },
-    {
-      "gain": 476,
-      "id": "the-king-of-fighters-98-arcade-1998"
-    },
-    {
-      "gain": 463,
-      "id": "tenkai-arcade-1999"
-    },
-    {
-      "gain": 442,
-      "id": "jian-xia-qing-yuan-wai-chuan-yue-ying-chuan-shuo-html5-2001"
-    },
-    {
-      "gain": 437,
-      "id": "geometry-dash-advance-gba-2025"
-    },
-    {
-      "gain": 434,
-      "id": "3d-pinball-space-cadet-html5-1995"
-    },
-    {
-      "gain": 426,
-      "id": "warriors-of-fate-ii-arcade-1992"
-    },
-    {
-      "gain": 421,
-      "id": "grand-theft-auto-2-ps1-1999"
-    },
-    {
-      "gain": 418,
-      "id": "lucky-grand-slam-arcade-1994"
-    },
-    {
-      "gain": 414,
-      "id": "san-guo-qun-ying-zhuan-2-html5-1998"
-    },
-    {
-      "gain": 413,
-      "id": "flowline-an-endless-mountain-html5"
-    },
-    {
-      "gain": 404,
-      "id": "shuang-long-qiang-zhu-3-arcade-1999"
-    },
-    {
-      "gain": 398,
+      "gain": 2498,
       "id": "san-andreas-html5-2004"
     },
     {
-      "gain": 383,
-      "id": "governor-of-poker-flash-2005"
+      "gain": 2440,
+      "id": "grand-theft-auto-v-html5-2013"
     },
     {
-      "gain": 371,
-      "id": "chao-ji-dou-di-zhu-arcade-2007"
+      "gain": 2345,
+      "id": "plants-vs-zombies-html5-2009"
     },
     {
-      "gain": 371,
-      "id": "assassins-creed-java-2007"
+      "gain": 2332,
+      "id": "kartrider-html5-2026"
     },
     {
-      "gain": 368,
-      "id": "murdoku-html5-2026"
+      "gain": 2106,
+      "id": "grand-theft-auto-chinatown-wars-nds-2009"
     },
     {
-      "gain": 358,
-      "id": "knights-of-valour-plus-arcade-1999"
+      "gain": 2102,
+      "id": "minecraft-26-html5-2026"
     },
     {
-      "gain": 350,
-      "id": "tower-bloxx-flash"
+      "gain": 2091,
+      "id": "the-king-of-fighters-97-arcade-1997"
     },
     {
-      "gain": 336,
-      "id": "need-for-speed-most-wanted-nds-2005"
+      "gain": 1867,
+      "id": "kof-wing-191-flash"
     },
     {
-      "gain": 317,
-      "id": "call-of-duty-black-ops-nds-2010"
+      "gain": 1408,
+      "id": "taiko-no-tatsujin-taiko-web-html5-2011"
     },
     {
-      "gain": 312,
-      "id": "king-of-fighters-10th-anniversary-2005-other-2005"
+      "gain": 1327,
+      "id": "contra-nes-1988"
     },
     {
-      "gain": 310,
-      "id": "warriors-of-fate-ii-sanjiansheng-arcade-1993"
+      "gain": 1326,
+      "id": "super-mario-bros-nes-1985"
     },
     {
-      "gain": 304,
-      "id": "road-rash-dos-1996"
+      "gain": 1269,
+      "id": "mahjong-chao-ji-man-guan-2-arcade-2002"
     },
     {
-      "gain": 289,
-      "id": "tekken-3-ps1-1997"
+      "gain": 1217,
+      "id": "cadillacs-and-dinosaurs-arcade-1993"
     },
     {
-      "gain": 285,
-      "id": "doudizhu-html5-2013"
+      "gain": 1113,
+      "id": "brotato-html5-2022"
     },
     {
-      "gain": 269,
-      "id": "pokemon-emerald-gba-2004"
+      "gain": 1102,
+      "id": "wow-new-fantasia-arcade-2002"
     },
     {
-      "gain": 269,
-      "id": "super-mario-64-n64-1996"
+      "gain": 1095,
+      "id": "tarzan-chuan-tian-guan-2-arcade-1998"
     },
     {
-      "gain": 264,
-      "id": "the-legend-of-zelda-ocarina-of-time-n64-1998"
+      "gain": 1075,
+      "id": "age-of-empires-ii-dos-1999"
     },
     {
-      "gain": 258,
-      "id": "super-mario-bros-4-the-undiscovered-zones-v2-nes-2017"
+      "gain": 1074,
+      "id": "commandos-behind-enemy-lines-dos-1998"
     },
     {
-      "gain": 251,
-      "id": "long-hu-bang-2-arcade-1996"
+      "gain": 894,
+      "id": "bleach-vs-naruto-demo-html5-2014"
     },
     {
-      "gain": 246,
-      "id": "dad-n-me-flash-2005"
+      "gain": 851,
+      "id": "mahjong-denshi-kiban-html5-1981"
     },
     {
-      "gain": 240,
-      "id": "pool-battle-html5"
+      "gain": 820,
+      "id": "neighbours-from-hell-flash-2003"
     },
     {
-      "gain": 240,
-      "id": "snow-bros-arcade-1990"
+      "gain": 733,
+      "id": "the-king-of-fighters-2002-arcade-2002"
     },
     {
-      "gain": 237,
-      "id": "snooker-ai-html5"
+      "gain": 729,
+      "id": "grand-theft-auto-2-ps1-1999"
     },
     {
-      "gain": 236,
-      "id": "poker-battle-html5"
+      "gain": 705,
+      "id": "warriors-of-fate-ii-arcade-1992"
     },
     {
-      "gain": 224,
-      "id": "contra-gender-swap-nes-1988"
+      "gain": 670,
+      "id": "tenkai-arcade-1999"
     },
     {
-      "gain": 224,
-      "id": "metal-slug-arcade-1996"
+      "gain": 643,
+      "id": "the-king-of-fighters-98-arcade-1998"
     },
     {
-      "gain": 221,
-      "id": "min-guo-jiao-yu-wei-yuan-hui-arcade-1993"
+      "gain": 602,
+      "id": "grand-theft-auto-iii-html5-2001"
     },
     {
-      "gain": 218,
-      "id": "battle-city-nes-1985"
+      "gain": 589,
+      "id": "shuang-long-qiang-zhu-3-arcade-1999"
     },
     {
-      "gain": 216,
-      "id": "asphalt-6-adrenaline-java-2010"
+      "gain": 582,
+      "id": "jian-xia-qing-yuan-wai-chuan-yue-ying-chuan-shuo-html5-2001"
     },
     {
-      "gain": 208,
-      "id": "super-mario-3d-world-64-n64-2017"
+      "gain": 573,
+      "id": "san-guo-qun-ying-zhuan-2-html5-1998"
     },
     {
-      "gain": 202,
-      "id": "prince-of-persia-the-two-thrones-java-2005"
-    },
-    {
-      "gain": 200,
-      "id": "xin-huan-zhu-zhi-zhe-mo-zi-wei-flash"
-    },
-    {
-      "gain": 195,
-      "id": "pokemon-heartgold-nds-2009"
-    },
-    {
-      "gain": 192,
-      "id": "jin-yong-heroes-3-flash-2009"
-    },
-    {
-      "gain": 188,
-      "id": "dragon-ball-gt-transformation-cn-gba-2005"
-    },
-    {
-      "gain": 183,
-      "id": "worms-armageddon-dos-1999"
-    },
-    {
-      "gain": 183,
-      "id": "pokemon-ultra-emerald-ash-version-gba-2019"
-    },
-    {
-      "gain": 183,
-      "id": "tomodachi-collection-nds-2009"
-    },
-    {
-      "gain": 183,
-      "id": "metal-slug-3-arcade-2000"
-    },
-    {
-      "gain": 181,
-      "id": "initial-d-another-stage-gba-2003"
-    },
-    {
-      "gain": 179,
-      "id": "richman-4-dos-1998"
-    },
-    {
-      "gain": 175,
-      "id": "balatro-html5-2024"
-    },
-    {
-      "gain": 160,
-      "id": "gals-panic-arcade"
-    },
-    {
-      "gain": 159,
-      "id": "xin-jian-xia-qing-yuan-html5-2001"
-    },
-    {
-      "gain": 155,
-      "id": "the-king-of-fighters-99-arcade-1999"
-    },
-    {
-      "gain": 152,
-      "id": "left-4-dead-flash-flash"
-    },
-    {
-      "gain": 152,
-      "id": "naruto-shippuden-ultimate-impact-psp-2011"
-    },
-    {
-      "gain": 148,
-      "id": "wan-li-chang-cheng-arcade-2001"
-    },
-    {
-      "gain": 145,
-      "id": "pipi-and-bibis-other-1991"
-    },
-    {
-      "gain": 144,
-      "id": "coin-pusher-html5-2024"
-    },
-    {
-      "gain": 143,
-      "id": "street-fighter-ii-champion-edition-arcade-1992"
-    },
-    {
-      "gain": 143,
+      "gain": 568,
       "id": "grand-theft-auto-ps1-1997"
     },
     {
-      "gain": 141,
-      "id": "doodle-shooter-html5-2020"
+      "gain": 566,
+      "id": "chao-ji-dou-di-zhu-arcade-2007"
     },
     {
-      "gain": 140,
-      "id": "metal-slug-x-arcade-1999"
+      "gain": 566,
+      "id": "lucky-grand-slam-arcade-1994"
     },
     {
-      "gain": 139,
-      "id": "bleach-vs-naruto-3-01-flash-2007"
+      "gain": 546,
+      "id": "3d-pinball-space-cadet-html5-1995"
     },
     {
-      "gain": 139,
-      "id": "tsukihime-html5-2000"
+      "gain": 539,
+      "id": "geometry-dash-advance-gba-2025"
     },
     {
-      "gain": 137,
-      "id": "mugen-html5-1999"
-    },
-    {
-      "gain": 135,
-      "id": "winning-eleven-4-ps1-1999"
-    },
-    {
-      "gain": 135,
-      "id": "oriental-legend-arcade-1997"
-    },
-    {
-      "gain": 133,
+      "gain": 533,
       "id": "hollow-knight-html5-2017"
     },
     {
-      "gain": 133,
-      "id": "starcraft-brood-war-html5-1998"
+      "gain": 521,
+      "id": "angry-birds-2-html5-2015"
+    },
+    {
+      "gain": 515,
+      "id": "flowline-an-endless-mountain-html5"
+    },
+    {
+      "gain": 511,
+      "id": "richman-4-dos-1998"
+    },
+    {
+      "gain": 497,
+      "id": "poker-battle-html5"
+    },
+    {
+      "gain": 495,
+      "id": "governor-of-poker-flash-2005"
+    },
+    {
+      "gain": 494,
+      "id": "legend-of-mir-2-html5-2001"
+    },
+    {
+      "gain": 488,
+      "id": "slay-the-spire-html5-2017"
+    },
+    {
+      "gain": 483,
+      "id": "balatro-html5-2024"
+    },
+    {
+      "gain": 482,
+      "id": "knights-of-valour-plus-arcade-1999"
+    },
+    {
+      "gain": 481,
+      "id": "mu-online-html5-2001"
+    },
+    {
+      "gain": 474,
+      "id": "long-hu-bang-2-arcade-1996"
+    },
+    {
+      "gain": 474,
+      "id": "warriors-of-fate-ii-sanjiansheng-arcade-1993"
+    },
+    {
+      "gain": 461,
+      "id": "dad-n-me-flash-2005"
+    },
+    {
+      "gain": 459,
+      "id": "pokemon-ultra-emerald-ash-version-gba-2019"
+    },
+    {
+      "gain": 437,
+      "id": "assassins-creed-java-2007"
+    },
+    {
+      "gain": 431,
+      "id": "road-rash-dos-1996"
+    },
+    {
+      "gain": 424,
+      "id": "doudizhu-html5-2013"
+    },
+    {
+      "gain": 423,
+      "id": "geometry-dash-hd-html5-2013"
+    },
+    {
+      "gain": 414,
+      "id": "tsukihime-html5-2000"
+    },
+    {
+      "gain": 408,
+      "id": "tower-bloxx-flash"
+    },
+    {
+      "gain": 406,
+      "id": "the-legend-of-zelda-breath-of-the-wild-switch-2017"
+    },
+    {
+      "gain": 406,
+      "id": "tekken-3-ps1-1997"
+    },
+    {
+      "gain": 398,
+      "id": "bomb-and-bubble-html5-2001"
+    },
+    {
+      "gain": 398,
+      "id": "king-of-fighters-10th-anniversary-2005-other-2005"
+    },
+    {
+      "gain": 397,
+      "id": "murdoku-html5-2026"
+    },
+    {
+      "gain": 393,
+      "id": "call-of-duty-black-ops-nds-2010"
+    },
+    {
+      "gain": 377,
+      "id": "need-for-speed-most-wanted-nds-2005"
+    },
+    {
+      "gain": 373,
+      "id": "pokemon-emerald-gba-2004"
+    },
+    {
+      "gain": 360,
+      "id": "pool-battle-html5"
+    },
+    {
+      "gain": 333,
+      "id": "contra-gender-swap-nes-1988"
+    },
+    {
+      "gain": 324,
+      "id": "xin-jian-xia-qing-yuan-html5-2001"
+    },
+    {
+      "gain": 322,
+      "id": "super-mario-64-n64-1996"
+    },
+    {
+      "gain": 319,
+      "id": "super-mario-bros-4-the-undiscovered-zones-v2-nes-2017"
+    },
+    {
+      "gain": 315,
+      "id": "the-legend-of-zelda-ocarina-of-time-n64-1998"
+    },
+    {
+      "gain": 313,
+      "id": "xin-huan-zhu-zhi-zhe-mo-zi-wei-flash"
+    },
+    {
+      "gain": 305,
+      "id": "metal-slug-arcade-1996"
+    },
+    {
+      "gain": 288,
+      "id": "snow-bros-arcade-1990"
+    },
+    {
+      "gain": 283,
+      "id": "snooker-ai-html5"
+    },
+    {
+      "gain": 277,
+      "id": "min-guo-jiao-yu-wei-yuan-hui-arcade-1993"
+    },
+    {
+      "gain": 271,
+      "id": "super-mario-3d-world-64-n64-2017"
+    },
+    {
+      "gain": 271,
+      "id": "jin-yong-heroes-3-flash-2009"
+    },
+    {
+      "gain": 268,
+      "id": "tarzan-wuxian-plus-arcade-2006"
+    },
+    {
+      "gain": 268,
+      "id": "grand-theft-auto-london-1969-ps1-1999"
+    },
+    {
+      "gain": 261,
+      "id": "prince-of-persia-the-two-thrones-java-2005"
+    },
+    {
+      "gain": 257,
+      "id": "battle-city-nes-1985"
+    },
+    {
+      "gain": 254,
+      "id": "maplestory-html5-2003"
+    },
+    {
+      "gain": 250,
+      "id": "asphalt-6-adrenaline-java-2010"
+    },
+    {
+      "gain": 249,
+      "id": "metal-slug-3-arcade-2000"
+    },
+    {
+      "gain": 242,
+      "id": "tomodachi-collection-nds-2009"
+    },
+    {
+      "gain": 239,
+      "id": "left-4-dead-flash-flash"
+    },
+    {
+      "gain": 235,
+      "id": "max-payne-html5-2001"
+    },
+    {
+      "gain": 235,
+      "id": "mugen-html5-1999"
+    },
+    {
+      "gain": 232,
+      "id": "gals-panic-arcade"
+    },
+    {
+      "gain": 229,
+      "id": "pokemon-heartgold-nds-2009"
+    },
+    {
+      "gain": 223,
+      "id": "the-king-of-fighters-99-arcade-1999"
     }
   ]
 }
