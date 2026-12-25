@@ -621,6 +621,17 @@ export const TOPIC_COLLECTIONS: Array<CollectionDef> = [
     },
   },
   {
+    id: 'christmas',
+    kind: 'theme',
+    isTopic: true,
+    title: { 'zh-CN': '圣诞专题', en: 'Christmas Games', ja: 'クリスマスゲーム' },
+    intro: {
+      'zh-CN': '圣诞夜的纽约、圣诞老人的玩具工厂、圣诞图案三消——目录里的圣诞主题都在这里，每年圣诞拿出来玩一遍。',
+      en: 'Christmas Eve in New York, Santa\u2019s toy factory, and a Christmas match-3 — the catalog\u2019s Christmas picks in one place.',
+      ja: 'クリスマスイブのニューヨーク、サンタのおもちゃ工場、クリスマス柄のマッチ3——カタログのクリスマス特集です。',
+    },
+  },
+  {
     id: 'robot-mecha',
     kind: 'theme',
     isTopic: true,

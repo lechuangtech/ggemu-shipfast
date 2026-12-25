@@ -1,13 +1,13 @@
 // PhonePad: pair a phone as a wireless gamepad for the self-hosted
 // EmulatorJS player. The desktop player shows a QR code; the phone opens
 // /{locale}/pad/{room}; the two browsers shake hands through the
-// padsignal Worker (pad.1231533.com) and then talk over a WebRTC data
+// padsignal Worker (pad.1231533.dpdns.org) and then talk over a WebRTC data
 // channel — input never transits a server.
 //
 // Button ids follow the libretro RetroPad numbering that
 // EmulatorJS's gameManager.simulateInput(player, button, value) expects.
 
-export const PAD_SIGNAL_BASE = 'wss://pad.1231533.com/signal'
+export const PAD_SIGNAL_BASE = 'wss://pad.1231533.dpdns.org/signal'
 
 export const PAD_ICE_SERVERS: Array<RTCIceServer> = [
   { urls: 'stun:stun.cloudflare.com:3478' },

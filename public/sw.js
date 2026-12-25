@@ -42,7 +42,7 @@ self.addEventListener('fetch', (event) => {
   // Cover images (our assets host) and same-origin images:
   // stale-while-revalidate.
   if (
-    url.hostname === 'assets.1231533.com' ||
+    url.hostname === 'assets.1231533.dpdns.org' ||
     (url.origin === self.location.origin &&
       /\.(?:png|jpe?g|webp|svg|ico)$/.test(url.pathname))
   ) {

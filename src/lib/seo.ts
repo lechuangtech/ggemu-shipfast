@@ -3,7 +3,7 @@ import { createServerFn } from '@tanstack/react-start'
 import type { Locale } from '#/lib/ggemu'
 import { normalizeLocale } from '#/lib/i18n'
 
-export const PRODUCTION_SITE_ORIGIN = 'https://retro.1231533.com'
+export const PRODUCTION_SITE_ORIGIN = 'https://retro.1231533.dpdns.org'
 
 export const seoLocales = ['zh-CN', 'en', 'ja'] as const satisfies ReadonlyArray<Locale>
 

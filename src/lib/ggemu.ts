@@ -21,8 +21,8 @@ const API_BASE_URL = 'https://ggemu.com'
 // host so pages can serve those instead of GGEMU's storage.
 type SnapshotGame = PublicGame & { _approved_id?: string; local_cover?: boolean }
 
-const LOCAL_COVER_BASE = 'https://assets.1231533.com/covers'
-const LOCAL_COVER_THUMB_BASE = 'https://assets.1231533.com/covers-480'
+const LOCAL_COVER_BASE = 'https://assets.1231533.dpdns.org/covers'
+const LOCAL_COVER_THUMB_BASE = 'https://assets.1231533.dpdns.org/covers-480'
 const snapshotGames = catalogSnapshot as Array<SnapshotGame>
 const snapshotByApprovedId = new Map<string, SnapshotGame>()
 for (const game of snapshotGames) {
@@ -139,7 +139,7 @@ function getSnapshotGame(id: string): PublicGame | null {
 // scripts): games whose ROM file is mirrored in our own R2 bucket and can
 // be played with the self-hosted EmulatorJS player instead of the GGEMU
 // iframe. The registry is keyed by approved game id.
-const LOCAL_ROM_BASE = 'https://roms.1231533.com'
+const LOCAL_ROM_BASE = 'https://roms.1231533.dpdns.org'
 const localRomByApprovedId = localRoms as Record<string, { id: string; ext: string; file?: string; core?: string }>
 
 // EmulatorJS core per platform (names follow EmulatorJS 4.2).
@@ -175,7 +175,12 @@ function withLocalRom(game: PublicGame, approvedId: string): PublicGame {
   const fileName = entry.file ?? `game.${entry.ext}`
   return {
     ...game,
-    local_rom: { url: `${LOCAL_ROM_BASE}/${entry.id}/${fileName}`, core },
+    // ?v= busts edge-cache entries cached without CORS headers (a
+    // no-Origin fetch of a cacheable ROM zip poisons the cached variant
+    // for browser fetches; EmulatorJS strips the query when deriving
+    // the romset file name). Bucket CORS is now ACAO:* so new cached
+    // variants always carry the header.
+    local_rom: { url: `${LOCAL_ROM_BASE}/${entry.id}/${fileName}?v=20261221`, core },
   }
 }
 
@@ -186,7 +191,7 @@ function withLocalRom(game: PublicGame, approvedId: string): PublicGame {
 // and each entry names the directory under LOCAL_HTML5_BASE that holds the
 // game's static files; the URL names index.html explicitly because the
 // R2 host does not resolve directory index documents.
-const LOCAL_HTML5_BASE = 'https://roms.1231533.com/html5'
+const LOCAL_HTML5_BASE = 'https://roms.1231533.dpdns.org/html5'
 const localHtml5ByApprovedId = localHtml5 as Record<
   string,
   { dir: string; v?: string; java_server?: string }
@@ -1137,6 +1142,14 @@ function matchThemeGames(
       /篮球|灌篮|basketball|slam dunk|street basket|\bnba\b/i.test(nameOf(game)),
     soccer: (game) =>
       /足球|soccer|football|fifa|实况|winning eleven|pro evolution/i.test(nameOf(game)),
+    // Christmas topic is a hand-picked set (Hosu, 2026-12-25): match by
+    // slug so sequels like Parasite Eve II do not slip in by title.
+    christmas: (game) =>
+      [
+        'parasite-eve-ps1-1998',
+        'james-pond-codename-robocod-gba-2003',
+        'santa-s-cubes-flash',
+      ].includes(game.url_slug ?? ''),
     'robot-mecha': (game) =>
       /高达|变形金刚|机器人大战|装甲核心|gundam|transformers|super robot|custom robo|armored core/i.test(
         nameOf(game),

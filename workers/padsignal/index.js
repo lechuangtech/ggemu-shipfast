@@ -226,7 +226,7 @@ const role = q.get('role'), room = q.get('room')
 const el = document.getElementById('log')
 const log = (...a) => { el.textContent += a.join(' ') + '\\n' }
 log('role', role, 'room', room)
-const ws = new WebSocket('wss://pad.1231533.com/signal/' + room + '?role=' + role)
+const ws = new WebSocket('wss://pad.1231533.dpdns.org/signal/' + room + '?role=' + role)
 let pc, dc
 function wireDc(tag) {
   dc.onopen = () => { log(tag, 'DC OPEN'); if (role === 'pad') setInterval(() => { try { dc.send('ping') } catch {} }, 1000) }

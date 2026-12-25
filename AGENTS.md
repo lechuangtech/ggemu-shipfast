@@ -57,6 +57,9 @@ Before substantial work:
 
 ## Known gotchas
 
+- The edge HTML cache in `src/server.ts` keys entries with the per-build `__BUILD_ID__` (defined in `vite.config.ts`). Do not remove that define or the key versioning: cached HTML points at hashed asset files that are deleted on every redeploy, so an unversioned key replays pre-deploy HTML with dead CSS/JS links and the site renders unstyled until the entry expires.
+- After any deploy of the `retro` Worker, verify the rendered site in a real browser (styles applied, player fills the page), not just the HTML source — a deploy can be live and still serve broken pages from warm edge caches.
+
 - The TanStack CLI and Intent commands require npm registry access.
 - The project root is the actual app. `my-tanstack-app` was the original CLI scaffold directory used as the source for merging.
 - Do not reintroduce Tailwind, Devtools, sample routes, or feature scaffolding unless explicitly requested.
