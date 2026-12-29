@@ -1159,6 +1159,11 @@ function matchThemeGames(
         'mario-party-3-n64-1985',
         'bomberman-party-edition-ps1-1998',
         'super-smash-bros-n64-1999',
+        // Local-player co-op picks (Hosu, 2026-12-29) so the party page
+        // has PhonePad multiplayer, not just embedded single-player.
+        'cadillacs-and-dinosaurs-arcade-1993',
+        'knights-of-the-round-arcade-1991',
+        'knights-of-valour-plus-arcade-1999',
       ].includes(game.url_slug ?? ''),
     'robot-mecha': (game) =>
       /高达|变形金刚|机器人大战|装甲核心|gundam|transformers|super robot|custom robo|armored core/i.test(

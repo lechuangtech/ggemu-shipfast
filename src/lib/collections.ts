@@ -637,9 +637,9 @@ export const TOPIC_COLLECTIONS: Array<CollectionDef> = [
     isTopic: true,
     title: { 'zh-CN': '跨年派对', en: 'New Year Party Games', ja: '年越しパーティーゲーム' },
     intro: {
-      'zh-CN': '马里奥派对三连、炸弹人派对版、任天堂明星大乱斗——跨年夜叫上朋友一起闹，倒数前先分个胜负。',
-      en: 'Mario Party trilogy, Bomberman Party Edition, and Super Smash Bros. — gather friends on New Year’s Eve and settle it before the countdown.',
-      ja: 'マリオパーティ3部作、ボンバーマン パーティエディション、大乱闘スマッシュブラザーズ——年越しの夜はみんなで騒ごう。',
+      'zh-CN': '马里奥派对三连、炸弹人派对版、任天堂明星大乱斗，再加恐龙快打、圆桌骑士、三国战纪三款街机合作——跨年夜叫上朋友一起闹，倒数前先分个胜负。',
+      en: 'Mario Party trilogy, Bomberman Party Edition, Super Smash Bros., plus Cadillacs and Dinosaurs, Knights of the Round, and Knights of Valour co-op — gather friends on New Year’s Eve and settle it before the countdown.',
+      ja: 'マリオパーティ3部作、ボンバーマン パーティエディション、大乱闘スマッシュブラザーズに、恐竜戦隊・円卓の騎士・三国戦紀の協力プレイ——年越しの夜はみんなで騒ごう。',
     },
   },
   {
