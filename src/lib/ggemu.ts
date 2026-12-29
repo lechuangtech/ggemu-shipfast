@@ -1150,6 +1150,16 @@ function matchThemeGames(
         'james-pond-codename-robocod-gba-2003',
         'santa-s-cubes-flash',
       ].includes(game.url_slug ?? ''),
+    // New Year party topic is a hand-picked set (Hosu, 2026-12-29):
+    // match by slug, same as the Christmas topic.
+    'new-year-party': (game) =>
+      [
+        'mario-party-n64-1985',
+        'mario-party-2-n64-1985',
+        'mario-party-3-n64-1985',
+        'bomberman-party-edition-ps1-1998',
+        'super-smash-bros-n64-1999',
+      ].includes(game.url_slug ?? ''),
     'robot-mecha': (game) =>
       /高达|变形金刚|机器人大战|装甲核心|gundam|transformers|super robot|custom robo|armored core/i.test(
         nameOf(game),
